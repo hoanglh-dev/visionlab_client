@@ -1,5 +1,6 @@
 import type { GetServerSideProps } from "next";
 import Seo, { SITE_URL } from "@/components/Seo";
+import UserAvatar from "@/components/ui/UserAvatar";
 import { useRouter } from 'next/router'
 import { useEffect, useState } from 'react'
 import { getPublicationById } from '@/pages/api/publication'
@@ -173,9 +174,11 @@ export default function PublicationDetailPage({ initialPublication }: { initialP
                   .sort((a, b) => a.authorOrder - b.authorOrder)
                   .map(author => (
                     <div key={author.memberId} className="flex items-center gap-4 p-3 rounded-lg hover:bg-accent/40 transition cursor-pointer" onClick={() => router.push(`/member/${author.memberId}`)}>
-                      <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-primary/30">
-                        <Image src={author.profileImageUrl || '/placeholder.png'} alt={author.fullName} fill className="object-cover" unoptimized={true} />
-                      </div>
+                      <UserAvatar
+                        src={author.profileImageUrl}
+                        name={author.fullName}
+                        className="h-14 w-14 border-2 border-primary/30"
+                      />
                       <div className="flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-semibold text-base text-foreground">{author.fullName}</span>

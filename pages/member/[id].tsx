@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { getMemberById } from '@/pages/api/member'
 import type { GetServerSideProps } from "next";
 import Seo, { SITE_URL } from "@/components/Seo";
+import UserAvatar from "@/components/ui/UserAvatar";
 import { useRouter } from 'next/router'
 import Image from 'next/image'
 import { format } from 'date-fns'
@@ -121,13 +122,13 @@ function MemberDetailPage({ initialMember }: { initialMember: MemberDetailDto | 
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <h3 className="font-semibold mb-2">Academic Information</h3>
+                <div className="font-semibold mb-2">Academic Information</div>
                 <p className="text-sm">{member.faculty.title}</p>
                 <p className="text-sm">{member.faculty.department}</p>
                 <p className="text-sm">{member.faculty.university}</p>
               </div>
               <div>
-                <h3 className="font-semibold mb-2">Contact Information</h3>
+                <div className="font-semibold mb-2">Contact Information</div>
                 <p className="text-sm">{member.faculty.address}</p>
                 <p className="text-sm">Phone: {member.faculty.phone}</p>
                 <p className="text-sm">Fax: {member.faculty.fax}</p>
@@ -150,7 +151,7 @@ function MemberDetailPage({ initialMember }: { initialMember: MemberDetailDto | 
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <h3 className="font-semibold mb-2">Academic Information</h3>
+                <div className="font-semibold mb-2">Academic Information</div>
                 <p className="text-sm">{member.student.studentType}</p>
                 <p className="text-sm">{member.student.education}</p>
                 <p className="text-sm">{member.student.department}</p>
@@ -164,7 +165,7 @@ function MemberDetailPage({ initialMember }: { initialMember: MemberDetailDto | 
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <h3 className="font-semibold mb-2">Academic Information</h3>
+                <div className="font-semibold mb-2">Academic Information</div>
                 <p className="text-sm">{member.alumnus.graduationType}</p>
                 <p className="text-sm">{member.alumnus.education}</p>
                 {member.alumnus.graduationDate && (
@@ -174,7 +175,7 @@ function MemberDetailPage({ initialMember }: { initialMember: MemberDetailDto | 
                 )}
               </div>
               <div>
-                <h3 className="font-semibold mb-2">Current Information</h3>
+                <div className="font-semibold mb-2">Current Information</div>
                 <p className="text-sm">{member.alumnus.currentAffiliation}</p>
               </div>
             </div>
@@ -239,7 +240,7 @@ function MemberDetailPage({ initialMember }: { initialMember: MemberDetailDto | 
           </div>
         )}
         <div className="flex-1">
-          <h3 className="font-semibold">{news.title}</h3>
+          <div className="font-semibold">{news.title}</div>
           <p className="text-sm text-muted-foreground mt-1">{news.shortDescription}</p>
           <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
             <div className="flex items-center gap-1">
@@ -278,15 +279,12 @@ function MemberDetailPage({ initialMember }: { initialMember: MemberDetailDto | 
         <div className="max-w-4xl mx-auto space-y-8">
           {/* Profile Card */}
           <div className="bg-background rounded-2xl shadow-lg border flex flex-col md:flex-row items-center md:items-start gap-8 p-6">
-            <div className="relative w-40 h-40 rounded-full overflow-hidden border-4 border-primary/30 shadow-md">
-              <Image
-                src={member.profileImageUrl || '/placeholder.png'}
-                alt={member.fullName}
-                fill
-                className="object-cover"
-                unoptimized={true}
-              />
-            </div>
+            <UserAvatar
+              src={member.profileImageUrl}
+              name={member.fullName}
+              className="h-40 w-40 shrink-0 border-4 border-primary/30 shadow-md"
+              textClassName="text-4xl"
+            />
             <div className="flex-1 w-full">
               <h1 className="text-3xl font-bold mb-2 text-primary flex items-center gap-2">
                 {member.fullName}

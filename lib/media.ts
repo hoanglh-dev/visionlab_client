@@ -38,3 +38,18 @@ export const getEmbedInfo = (url?: string | null): EmbedInfo | null => {
 
   return null;
 };
+
+/**
+ * URL ảnh chỉ dùng được khi có host hợp lệ VÀ có path thật.
+ * Tránh trường hợp dữ liệu kiểu "https://media.visionlab.ai.vn/" (rỗng path).
+ */
+export const isUsableImageUrl = (url?: string | null): boolean => {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+    return parsed.pathname.replace(/\//g, '').length > 0;
+  } catch {
+    return false;
+  }
+};
