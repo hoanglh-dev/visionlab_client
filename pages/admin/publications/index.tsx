@@ -41,6 +41,7 @@ const PublicationsManagement = () => {
   
   const [formData, setFormData] = useState({
     code: '',
+    doi: '',
     title: '',
     authors: '',
     conference: '',
@@ -169,6 +170,7 @@ const PublicationsManagement = () => {
   const resetForm = () => {
     setFormData({
       code: '',
+      doi: '',
       title: '',
       authors: '',
       conference: '',
@@ -219,6 +221,7 @@ const PublicationsManagement = () => {
 
     setFormData({
       code: publication.code || '',
+      doi: publication.doi || '',
       title: publication.title,
       authors: publication.authors,
       conference: publication.conference || '',
@@ -300,6 +303,7 @@ const PublicationsManagement = () => {
       
       const submitData = {
         code: formData.code,
+        doi: formData.doi || undefined,
         title: formData.title,
         authors: formData.authors,
         conference: formData.conference,
@@ -981,6 +985,19 @@ const PublicationsManagement = () => {
                           <p className="mt-1 text-sm text-destructive">{validationErrors.publishedDate}</p>
                         )}
                       </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="doi" className="block text-sm font-medium mb-2">
+                        DOI (Optional)
+                      </label>
+                      <Input
+                        id="doi"
+                        name="doi"
+                        value={formData.doi}
+                        onChange={handleInputChange}
+                        placeholder="e.g. 10.1109/CVPRW59228.2023.00571"
+                      />
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">

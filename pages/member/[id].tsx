@@ -271,10 +271,24 @@ function MemberDetailPage({ initialMember }: { initialMember: MemberDetailDto | 
           "@context": "https://schema.org",
           "@type": "Person",
           name: member.fullName,
+          alternateName: member.fullName || undefined,
           description: member.researchInterests || undefined,
           image: member.profileImageUrl ? [member.profileImageUrl] : undefined,
           url: `${SITE_URL}/member/${member.slug || member.id}`,
-          affiliation: { "@type": "Organization", name: "CVAR Lab" },
+          jobTitle:
+            member.memberType === "Faculty"
+              ? "Faculty member and researcher, CVAR Lab"
+              : member.memberType === "Student"
+                ? "Student researcher, CVAR Lab"
+                : "Alumnus, CVAR Lab",
+          affiliation: { "@id": `${SITE_URL}/#organization` },
+          worksFor: { "@id": `${SITE_URL}/#organization` },
+          sameAs: member.faculty?.scholarProfileUrl
+            ? [member.faculty.scholarProfileUrl]
+            : undefined,
+          knowsAbout: member.researchInterests
+            ? member.researchInterests.split(",").map((item) => item.trim()).filter(Boolean)
+            : undefined,
         },
         breadcrumbJsonLd([
           { name: "Home", url: SITE_URL },

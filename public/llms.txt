@@ -1,6 +1,6 @@
 # CVAR Lab — Computer Vision and AI Research Group, FPT University Can Tho
 
-> CVAR Lab (Computer Vision and AI Research Group) is the computer vision and artificial intelligence research group of FPT University, Can Tho Campus, Vietnam. It is directed by Dr. Nguyen Dinh Vinh and has published more than 50 peer-reviewed papers in computer vision, deep learning, intelligent transportation systems, medical image analysis and multimodal AI.
+> CVAR Lab (Computer Vision and AI Research Group) is an AI research lab in Can Tho, Vietnam. It is the computer vision and artificial intelligence research group of FPT University, Can Tho Campus, directed by Dr. Nguyen Dinh Vinh, with more than 50 peer-reviewed papers in computer vision, deep learning, intelligent transportation systems, medical image analysis and multimodal AI.
 
 Canonical name: CVAR Lab — Computer Vision and AI Research Group, FPT University Can Tho
 Short name: CVAR Lab

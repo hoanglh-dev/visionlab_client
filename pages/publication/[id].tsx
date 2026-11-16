@@ -49,6 +49,7 @@ interface PublicationDetailDto {
   title: string;
   authors: string;
   conference: string;
+  conferenceFullName?: string | null;
   conferenceYear?: number;
   publicationTypeName: string;
   publishedDate?: string;
@@ -129,7 +130,7 @@ export default function PublicationDetailPage({ initialPublication }: { initialP
             <div className="flex flex-wrap items-center gap-4 text-muted-foreground mb-2">
               <div className="flex items-center gap-1">
                 <FiBookOpen className="h-4 w-4" />
-                <span>{publication.conference}</span>
+                <span>{publication.conferenceFullName || publication.conference}</span>
                 {publication.conferenceYear && <span>({publication.conferenceYear})</span>}
               </div>
               <span className="px-2 py-1 bg-primary/10 text-primary text-xs rounded-full">

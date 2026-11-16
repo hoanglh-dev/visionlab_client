@@ -173,7 +173,7 @@ export default function HomePage() {
       </Head>
       <Seo
         title="CVAR Lab – Computer Vision & AI Research | FPT University Can Tho"
-        description="CVAR Lab is the Computer Vision and AI Research Group at FPT University, Can Tho Campus, Vietnam. 50+ publications in computer vision, deep learning, intelligent transportation systems and medical AI."
+        description="CVAR Lab is an AI research lab in Can Tho, Vietnam — the Computer Vision and AI Research Group at FPT University, Can Tho Campus. 50+ publications in computer vision, deep learning, intelligent transportation systems and medical AI."
         keywords={LAB.keywords}
         jsonLd={[
           organizationJsonLd,

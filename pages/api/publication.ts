@@ -4,6 +4,7 @@ export interface PublicationDto {
   id: string;
   slug?: string | null;
   code: string;
+  doi?: string | null;
   title: string;
   authors: string;
   conference: string;
@@ -27,6 +28,7 @@ export interface PublicationDto {
 
 export interface PublicationCreateDto {
   code: string;
+  doi?: string | null;
   title: string;
   authors: string;
   conference: string;

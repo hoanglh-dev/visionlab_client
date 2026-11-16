@@ -24,7 +24,7 @@ export const organizationJsonLd: Record<string, unknown> = {
   legalName: LAB.officialName,
   alternateName: LAB.alternateNames,
   description:
-    "CVAR Lab (Computer Vision and AI Research Group) is a research lab at FPT University, Can Tho Campus, Vietnam. It conducts research in computer vision, deep learning, intelligent transportation systems, medical image analysis and multimodal AI, with more than 50 international publications.",
+    "CVAR Lab (Computer Vision and AI Research Group) is an AI research lab in Can Tho, Vietnam, at FPT University Can Tho Campus. It conducts research in computer vision, deep learning, intelligent transportation systems, medical image analysis and multimodal AI, with more than 50 international publications.",
   url: LAB.url,
   logo: {
     "@type": "ImageObject",

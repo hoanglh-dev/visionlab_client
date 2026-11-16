@@ -59,8 +59,8 @@ export default function AboutPage() {
   return (
     <>
       <Seo
-        title="About CVAR Lab | Computer Vision & AI Research, FPT University Can Tho"
-        description="CVAR Lab is the Computer Vision and AI Research Group at FPT University, Can Tho Campus, Vietnam. Learn who we are, what we research and how to collaborate."
+        title="About CVAR Lab | AI Research Lab in Can Tho, FPT University"
+        description="CVAR Lab is an AI research lab in Can Tho, Vietnam, at FPT University Can Tho Campus. Learn who we are, what we research and how to collaborate."
         keywords={LAB.keywords}
         jsonLd={[
           aboutPageJsonLd,
@@ -88,9 +88,10 @@ export default function AboutPage() {
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
           <strong>CVAR Lab</strong> (the <strong>Computer Vision and AI Research Group</strong>)
-          is a research group at <strong>FPT University, Can Tho Campus, Vietnam</strong>.
-          The lab develops computer vision, deep learning and intelligent systems,
-          and has published more than 50 international peer-reviewed papers.
+          is an AI research lab in Can Tho, in the Mekong Delta of Vietnam. It is
+          part of <strong>FPT University, Can Tho Campus</strong>, and develops
+          computer vision, deep learning and intelligent systems. The lab has
+          published more than 50 international peer-reviewed papers.
         </p>
 
         <section className="mt-10">

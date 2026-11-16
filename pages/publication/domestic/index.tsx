@@ -158,7 +158,7 @@ export default function DomesticPublicationsPage({ initialPublications, initialY
             </div>
             <div className="w-full md:w-[200px]">
               <Select value={selectedType} onValueChange={setSelectedType}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Publication type">
                   <SelectValue placeholder="Publication Type" />
                 </SelectTrigger>
                 <SelectContent>
@@ -171,7 +171,7 @@ export default function DomesticPublicationsPage({ initialPublications, initialY
             </div>
             <div className="w-full md:w-[200px]">
               <Select value={selectedYear} onValueChange={setSelectedYear}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Publication year">
                   <SelectValue placeholder="Filter by year" />
                 </SelectTrigger>
                 <SelectContent>

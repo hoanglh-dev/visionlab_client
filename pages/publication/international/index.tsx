@@ -134,7 +134,7 @@ export default function InternationalPublicationsPage({ initialPublications, ini
             {/* Publication Type Select */}
             <div>
               <Select value={selectedType} onValueChange={setSelectedType}>
-                <SelectTrigger className="w-[220px]">
+                <SelectTrigger className="w-[220px]" aria-label="Publication type">
                   <SelectValue placeholder="Publication Type" />
                 </SelectTrigger>
                 <SelectContent>
@@ -146,7 +146,7 @@ export default function InternationalPublicationsPage({ initialPublications, ini
               </Select>
             </div>
             <Select value={selectedYear} onValueChange={setSelectedYear}>
-              <SelectTrigger className="w-[180px]">
+              <SelectTrigger className="w-[180px]" aria-label="Publication year">
                 <SelectValue placeholder="Select year" />
               </SelectTrigger>
               <SelectContent>
