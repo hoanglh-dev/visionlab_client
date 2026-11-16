@@ -40,6 +40,7 @@ export default function Seo({
       <title>{title}</title>
       <meta name="description" content={desc} />
       <link rel="canonical" href={canonical} />
+      <link rel="alternate" type="application/rss+xml" title="CVAR Lab News" href={`${SITE_URL}/rss.xml`} />
       {noIndex && <meta name="robots" content="noindex, follow" />}
 
       <meta property="og:site_name" content="CVAR Lab" />

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { getMemberById } from '@/pages/api/member'
 import type { GetServerSideProps } from "next";
 import Seo, { SITE_URL } from "@/components/Seo";
+import { breadcrumbJsonLd } from "@/lib/breadcrumbs";
 import UserAvatar from "@/components/ui/UserAvatar";
 import { useRouter } from 'next/router'
 import Image from 'next/image'
@@ -265,7 +266,7 @@ function MemberDetailPage({ initialMember }: { initialMember: MemberDetailDto | 
           `${member.fullName} — ${member.memberType} at CVAR Lab.`
         }
         image={member.profileImageUrl || undefined}
-        jsonLd={{
+        jsonLd={[{
           "@context": "https://schema.org",
           "@type": "Person",
           name: member.fullName,
@@ -273,7 +274,13 @@ function MemberDetailPage({ initialMember }: { initialMember: MemberDetailDto | 
           image: member.profileImageUrl ? [member.profileImageUrl] : undefined,
           url: `${SITE_URL}/member/${member.slug || member.id}`,
           affiliation: { "@type": "Organization", name: "CVAR Lab" },
-        }}
+        },
+        breadcrumbJsonLd([
+          { name: "Home", url: SITE_URL },
+          { name: "Members", url: `${SITE_URL}/member/faculty` },
+          { name: member.fullName, url: `${SITE_URL}/member/${member.slug || member.id}` },
+        ]),
+      ]}
       />
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto space-y-8">

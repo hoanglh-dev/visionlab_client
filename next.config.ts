@@ -1,7 +1,17 @@
 import type { NextConfig } from "next";
+import { legacyRedirects } from "./lib/legacyRedirects";
 
 const nextConfig: NextConfig = {
   reactStrictMode: false,
+  async redirects() {
+    return [
+      // Ảnh fallback cũ từng bị 404 và được Google ghi nhận.
+      { source: "/images/placeholder.jpg", destination: "/placeholder.png", permanent: true },
+      { source: "/624.jpg", destination: "/hero.webp", permanent: true },
+      // Slug cũ bị cắt ở 90 ký tự (trước khi sửa thuật toán).
+      ...legacyRedirects,
+    ];
+  },
   images: {
     unoptimized: true,
     remotePatterns: [

@@ -204,7 +204,7 @@ export default function HomePage() {
       <Seo
         title="CVAR Lab - Computer Vision and AI Research"
         description="CVAR Lab (Computer Vision and AI Research Group) at FPT University: research, publications, products, members and news in computer vision and artificial intelligence."
-        jsonLd={{
+        jsonLd={[{
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "CVAR Lab",
@@ -213,7 +213,22 @@ export default function HomePage() {
           logo: "https://visionlab.ai.vn/og-default.jpg",
           description:
             "CVAR Lab conducts cutting-edge research in computer vision, machine learning and artificial intelligence.",
-        }}
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "CVAR Lab",
+          url: "https://visionlab.ai.vn",
+          potentialAction: {
+            "@type": "SearchAction",
+            target: {
+              "@type": "EntryPoint",
+              urlTemplate: "https://visionlab.ai.vn/search?q={search_term_string}",
+            },
+            "query-input": "required name=search_term_string",
+          },
+        },
+      ]}
       />
 
       <main className="min-h-screen">
@@ -313,7 +328,7 @@ export default function HomePage() {
                       >
                         <div className="relative h-48 overflow-hidden">
                           <Image
-                            src={news.imageUrl || "/images/placeholder.jpg"}
+                            src={news.imageUrl || "/placeholder.png"}
                             alt={news.title}
                             fill
                             className="object-cover group-hover:scale-105 transition-transform duration-300"
@@ -769,7 +784,7 @@ export default function HomePage() {
                           <Image
                             src={
                               faculty.profileImageUrl ||
-                              "/images/placeholder.jpg"
+                              "/placeholder.png"
                             }
                             alt={faculty.fullName}
                             className="object-contain transition-transform duration-700 group-hover:scale-105"
@@ -914,7 +929,7 @@ export default function HomePage() {
                           <Image
                             src={
                               member.profileImageUrl ||
-                              "/images/placeholder.jpg"
+                              "/placeholder.png"
                             }
                             alt={member.fullName}
                             fill
@@ -955,7 +970,7 @@ export default function HomePage() {
                           <Image
                             src={
                               member.profileImageUrl ||
-                              "/images/placeholder.jpg"
+                              "/placeholder.png"
                             }
                             alt={member.fullName}
                             fill
@@ -999,7 +1014,7 @@ export default function HomePage() {
                           <Image
                             src={
                               member.profileImageUrl ||
-                              "/images/placeholder.jpg"
+                              "/placeholder.png"
                             }
                             alt={member.fullName}
                             fill
@@ -1039,7 +1054,7 @@ export default function HomePage() {
                           <Image
                             src={
                               member.profileImageUrl ||
-                              "/images/placeholder.jpg"
+                              "/placeholder.png"
                             }
                             alt={member.fullName}
                             fill

@@ -1,5 +1,6 @@
 import type { GetServerSideProps } from "next";
 import Seo, { SITE_URL } from "@/components/Seo";
+import { breadcrumbJsonLd } from "@/lib/breadcrumbs";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { getNewsById, NewsDto } from "@/pages/api/news";
@@ -249,7 +250,7 @@ const NewsDetailsPage = ({ initialNews }: { initialNews: NewsDetails | null }) =
         type="article"
         publishedTime={publishedIso}
         modifiedTime={news.updatedAt || publishedIso}
-        jsonLd={{
+        jsonLd={[{
           "@context": "https://schema.org",
           "@type": "NewsArticle",
           headline: news.title,
@@ -267,7 +268,13 @@ const NewsDetailsPage = ({ initialNews }: { initialNews: NewsDetails | null }) =
             "@type": "WebPage",
             "@id": `${SITE_URL}/news/${news.slug || news.id}`,
           },
-        }}
+        },
+        breadcrumbJsonLd([
+          { name: "Home", url: SITE_URL },
+          { name: "News", url: `${SITE_URL}/news` },
+          { name: news.title, url: `${SITE_URL}/news/${news.slug || news.id}` },
+        ]),
+      ]}
       />
 
       <div className="min-h-screen bg-background">

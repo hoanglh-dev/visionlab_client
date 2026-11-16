@@ -1,5 +1,6 @@
 import type { GetServerSideProps } from "next";
 import Seo, { SITE_URL } from "@/components/Seo";
+import { breadcrumbJsonLd } from "@/lib/breadcrumbs";
 import UserAvatar from "@/components/ui/UserAvatar";
 import { useRouter } from 'next/router'
 import { useEffect, useState } from 'react'
@@ -99,7 +100,7 @@ export default function PublicationDetailPage({ initialPublication }: { initialP
         description={publication.abstract || undefined}
         type="article"
         publishedTime={publication.publishedDate}
-        jsonLd={{
+        jsonLd={[{
           "@context": "https://schema.org",
           "@type": "ScholarlyArticle",
           headline: publication.title,
@@ -112,7 +113,13 @@ export default function PublicationDetailPage({ initialPublication }: { initialP
             ? { "@type": "Event", name: publication.conference }
             : undefined,
           url: `${SITE_URL}/publication/${publication.slug || publication.id}`,
-        }}
+        },
+        breadcrumbJsonLd([
+          { name: "Home", url: SITE_URL },
+          { name: "Publications", url: `${SITE_URL}/publication/international` },
+          { name: publication.title, url: `${SITE_URL}/publication/${publication.slug || publication.id}` },
+        ]),
+      ]}
       />
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-3xl mx-auto space-y-8">

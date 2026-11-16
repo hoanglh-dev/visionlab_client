@@ -1,5 +1,6 @@
 import type { GetServerSideProps } from "next";
 import Seo, { SITE_URL } from "@/components/Seo";
+import { breadcrumbJsonLd } from "@/lib/breadcrumbs";
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import { useEffect, useState } from 'react';
@@ -185,14 +186,20 @@ export default function ProductDetailPage({ initialProduct }: { initialProduct: 
         title={`${product.title} | CVAR Lab`}
         description={product.description || undefined}
         type="article"
-        jsonLd={{
+        jsonLd={[{
           "@context": "https://schema.org",
           "@type": "CreativeWork",
           name: product.title,
           description: product.description || undefined,
           url: `${SITE_URL}/products/${product.slug || product.id}`,
           dateCreated: product.createdAt,
-        }}
+        },
+        breadcrumbJsonLd([
+          { name: "Home", url: SITE_URL },
+          { name: "Products", url: `${SITE_URL}/products` },
+          { name: product.title || "Product", url: `${SITE_URL}/products/${product.slug || product.id}` },
+        ]),
+      ]}
       />
 
       <div className="container mx-auto px-4 py-16">
