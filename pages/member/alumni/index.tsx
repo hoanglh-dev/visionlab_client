@@ -82,15 +82,14 @@ export default function AlumniPage() {
       <Card className="overflow-hidden h-[740px] flex flex-col border-primary/10 hover:shadow-lg transition-all duration-300 group">
         <div className="aspect-square relative overflow-hidden">
           <Image
-            src={member.profileImageUrl || `https://placehold.co/400x400?text=${encodeURIComponent(member.fullName.trim())}`}
+            src={member.profileImageUrl || "/placeholder.png"}
             alt={member.fullName}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="object-cover object-[center_20%] w-full h-full hover:scale-105 transition-transform duration-700"
-            unoptimized={true}
             onError={(e) => {
               const target = e.target as HTMLImageElement;
-              target.src = `https://placehold.co/400x400?text=${encodeURIComponent(member.fullName.trim())}`;
+              target.src = "/placeholder.png";
             }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

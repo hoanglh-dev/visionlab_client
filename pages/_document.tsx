@@ -4,7 +4,8 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head >
-      <link rel="icon" href="/Version 2.svg" />
+      <link rel="icon" href="/logo.png" type="image/png" />
+      <link rel="apple-touch-icon" href="/logo.png" />
       </Head>
       <body className="antialiased">
         {/* Script to apply dark mode immediately during page load, before any React code runs */}

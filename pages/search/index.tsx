@@ -190,7 +190,7 @@ const SearchPage = () => {
             alt={member.fullName}
             fill
             className="object-cover"
-            unoptimized={true}         
+            sizes="64px"
           />
         </div>
         <div className="flex-1">
@@ -235,6 +235,7 @@ const SearchPage = () => {
               src={news.imageUrl}
               alt={news.title}
               fill
+              sizes="128px"
               className="object-cover"
             />
           </div>

@@ -236,6 +236,7 @@ function MemberDetailPage({ initialMember }: { initialMember: MemberDetailDto | 
               src={news.imageUrl}
               alt={news.title}
               fill
+              sizes="128px"
               className="object-cover"
             />
           </div>

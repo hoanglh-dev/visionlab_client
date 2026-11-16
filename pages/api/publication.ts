@@ -87,6 +87,14 @@ export const getPublicationsByTypeName = async (publicationTypeName?: string, ke
   return response.data;
 };
 
+// Trang chủ: chỉ lấy vài publication mới nhất + tổng số (payload nhỏ)
+export const getRecentPublications = async (limit = 3) => {
+  const response = await axiosInstance.get("/publication/recent", {
+    params: { limit }
+  });
+  return response.data;
+};
+
 // Create new publication
 export const createPublication = async (publicationDto: PublicationCreateDto) => {
   const response = await axiosInstance.post("/publication", publicationDto);

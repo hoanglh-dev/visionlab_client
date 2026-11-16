@@ -8,9 +8,10 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import Head from "next/head";
 import { useEffect, useState } from "react";
 import { getNews } from "@/pages/api/news";
-import { getPublicationsByTypeName } from "@/pages/api/publication";
+import { getRecentPublications } from "@/pages/api/publication";
 import { getAllMembers } from "@/pages/api/member";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -32,7 +33,7 @@ interface Publication {
   title: string;
   authors: string;
   conference: string;
-  conferenceYear: number;
+  conferenceYear?: number | null;
   publishedDate: string;
   abstract: string;
   paperUrl: string;
@@ -47,11 +48,6 @@ interface Publication {
   keywords: string[];
   conferenceFullName?: string;
   publicationTypeName: string;
-}
-
-interface PublicationsByYear {
-  key: number;
-  value: Publication[];
 }
 
 interface Member {
@@ -79,7 +75,7 @@ interface Member {
 
 export default function HomePage() {
   const [latestNews, setLatestNews] = useState([]);
-  const [publications, setPublications] = useState<PublicationsByYear[]>([]);
+  const [publications, setPublications] = useState<Publication[]>([]);
   const [members, setMembers] = useState<Member[]>([]);
   const [stats, setStats] = useState({
     publications: 0,
@@ -94,7 +90,7 @@ export default function HomePage() {
       try {
         const [newsRes, publicationsRes, membersRes] = await Promise.all([
           getNews(),
-          getPublicationsByTypeName(),
+          getRecentPublications(3),
           getAllMembers(),
         ]);
 
@@ -103,55 +99,13 @@ export default function HomePage() {
           setLatestNews(newsRes.data.data.slice(0, 3));
         }
 
-        // Lấy publications và sắp xếp theo năm (new grouped-by-year response)
+        // Trang chủ chỉ cần 3 publication mới nhất (endpoint rút gọn).
         if (publicationsRes?.isSuccess && publicationsRes.data) {
-          // publicationsRes.data is an array of { key: year, value: { [type]: Publication[] } }
-          const allPublications: Publication[] = [];
-          const typeSet = new Set<string>();
-          publicationsRes.data.forEach((yearGroup) => {
-            const year = yearGroup.key;
-            const yearPublications = yearGroup.value;
-            Object.entries(yearPublications).forEach(([typeName, pubs]) => {
-              typeSet.add(typeName);
-              if (Array.isArray(pubs)) {
-                pubs.forEach((pub) => {
-                  allPublications.push({
-                    ...pub,
-                    publicationTypeName: typeName,
-                    conferenceYear: year,
-                  });
-                });
-              }
-            });
-          });
-
-          // Nhóm publications theo năm
-          const publicationsByYear = allPublications.reduce((acc, pub) => {
-            const year =
-              pub.conferenceYear || new Date(pub.publishedDate).getFullYear();
-            if (!acc[year]) {
-              acc[year] = [];
-            }
-            acc[year].push(pub);
-            return acc;
-          }, {} as Record<number, Publication[]>);
-
-          // Chuyển đổi thành mảng và sắp xếp theo năm giảm dần
-          const sortedPublications = Object.entries(publicationsByYear)
-            .map(([year, pubs]) => ({
-              key: parseInt(year),
-              value: pubs.sort(
-                (a, b) =>
-                  new Date(b.publishedDate).getTime() -
-                  new Date(a.publishedDate).getTime()
-              ),
-            }))
-            .sort((a, b) => b.key - a.key);
-
-          setPublications(sortedPublications);
+          const items: Publication[] = publicationsRes.data.items || [];
+          setPublications(items);
           setStats((prev) => ({
             ...prev,
-            publications: allPublications.length,
+            publications: publicationsRes.data.total || items.length,
           }));
         }
 
@@ -201,6 +155,16 @@ export default function HomePage() {
 
   return (
     <>
+      <Head>
+        <link
+          rel="preload"
+          as="image"
+          type="image/avif"
+          imageSrcSet="/hero-800.avif 800w, /hero-1600.avif 1600w"
+          imageSizes="100vw"
+          fetchPriority="high"
+        />
+      </Head>
       <Seo
         title="CVAR Lab - Computer Vision and AI Research"
         description="CVAR Lab (Computer Vision and AI Research Group) at FPT University: research, publications, products, members and news in computer vision and artificial intelligence."
@@ -234,23 +198,25 @@ export default function HomePage() {
       <main className="min-h-screen">
         {/* Hero Section with Parallax Effect */}
         <section className="relative h-[80vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-primary/5 to-background">
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="/hero.webp"
-              alt="Research Lab Background"
-              fill
+          {/* Ảnh LCP: file tĩnh đã tối ưu sẵn, không phụ thuộc image optimizer. */}
+          <picture>
+            <source
+              type="image/avif"
+              srcSet="/hero-800.avif 800w, /hero-1600.avif 1600w"
               sizes="100vw"
-              className="object-cover opacity-30"
-              priority
             />
-          </div>
+            <img
+              src="/hero-1600.webp"
+              srcSet="/hero-800.webp 800w, /hero-1600.webp 1600w"
+              sizes="100vw"
+              alt="Research Lab Background"
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover opacity-30"
+            />
+          </picture>
 
-          <motion.div
-            className="container mx-auto px-4 relative z-10 text-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
+          <div className="container mx-auto px-4 relative z-10 text-center">
             <h1 className="mb-6 text-5xl font-bold tracking-tighter md:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/80">
               Computer Vision and AI Research Lab
             </h1>
@@ -272,7 +238,7 @@ export default function HomePage() {
                 </Link>
               </Button>
             </div>
-          </motion.div>
+          </div>
         </section>
 
         {/* Latest News Section */}
@@ -331,6 +297,7 @@ export default function HomePage() {
                             src={news.imageUrl || "/placeholder.png"}
                             alt={news.title}
                             fill
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                             className="object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                           {news.category && (
@@ -649,7 +616,7 @@ export default function HomePage() {
                 whileInView="visible"
                 viewport={{ once: true }}
               >
-                {publications[0].value.slice(0, 3).map((pub: Publication) => (
+                {publications.map((pub: Publication) => (
                   <motion.div key={pub.id} variants={itemVariants}>
                     <Card
                       className="h-full hover:shadow-lg transition-shadow overflow-hidden group cursor-pointer"
@@ -665,7 +632,7 @@ export default function HomePage() {
                               variant="outline"
                               className="bg-primary/5 text-primary whitespace-nowrap"
                             >
-                              {pub.conferenceYear}
+                              {pub.conferenceYear || (pub.publishedDate ? new Date(pub.publishedDate).getFullYear() : "")}
                             </Badge>
                             <Badge
                               variant="secondary"

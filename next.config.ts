@@ -3,6 +3,17 @@ import { legacyRedirects } from "./lib/legacyRedirects";
 
 const nextConfig: NextConfig = {
   reactStrictMode: false,
+  async headers() {
+    return [
+      {
+        // Static images rarely change; let browsers and the CDN cache them.
+        source: "/:path*.(webp|avif|jpg|jpeg|png|gif|svg|ico)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       // Ảnh fallback cũ từng bị 404 và được Google ghi nhận.
@@ -13,7 +24,12 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    unoptimized: true,
+    // Ảnh được Next tối ưu theo kích thước hiển thị (AVIF/WebP) thay vì tải nguyên bản.
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [360, 420, 640, 750, 828, 1080, 1200, 1920, 2048],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    // Ảnh trên R2 là bất biến sau khi upload -> cache lâu.
+    minimumCacheTTL: 2592000,
     remotePatterns: [
       {
         protocol: 'https',

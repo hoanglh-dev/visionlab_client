@@ -41,7 +41,6 @@ export default function UserAvatar({ src, name, className = 'h-14 w-14', textCla
           fill
           sizes="(max-width: 768px) 96px, 160px"
           className="object-cover"
-          unoptimized
           onError={() => setFailed(true)}
         />
       </div>

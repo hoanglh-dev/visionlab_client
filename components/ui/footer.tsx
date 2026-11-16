@@ -29,7 +29,7 @@ export function Footer({ className }: React.HTMLAttributes<HTMLElement>) {
           <div className="space-y-6 flex flex-col items-center w-full max-w-xs">
             <div className="flex items-center space-x-2 justify-center">
               <Image
-                src="/Version 2.svg"
+                src="/logo.png"
                 alt="CVAR Logo"
                 width={32}
                 height={32}

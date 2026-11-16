@@ -35,13 +35,12 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center md:mr-6">
           <Image
-            src="/Version 2.svg"
+            src="/logo.png"
             alt="CVAR Logo"
             width={40}
             height={40}
             className="mr-4"
-            unoptimized={true}         
-             />
+          />
           <span className="hidden font-bold sm:inline-block">CVAR Lab</span>
         </Link>
 

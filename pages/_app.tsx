@@ -7,9 +7,12 @@ import { AuthProvider } from "../context/AuthContext";
 import { CookieConsentProvider, useCookieConsent } from "../context/CookieConsentContext";
 import { useRouter } from "next/router";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
-import CanvasCursor from "@/components/CanvasCursor";
+import dynamic from "next/dynamic";
 import CookieConsentBanner from "@/components/CookieConsentBanner";
 import { useEffect, useState } from "react";
+
+// Canvas animation chỉ dành cho desktop; tách khỏi bundle đầu trang và chỉ tải khi rảnh.
+const CanvasCursor = dynamic(() => import("@/components/CanvasCursor"), { ssr: false });
 
 const ConsentAwareAnalytics = () => {
   const { consentDecision } = useCookieConsent();
@@ -21,7 +24,8 @@ const App = ({ Component, pageProps }: AppProps) => {
   const router = useRouter();
   const isAdminPage = router.pathname.startsWith("/admin");
 
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(true);
+  const [showCursor, setShowCursor] = useState(false);
 
   useEffect(() => {
     const checkIsMobile = () => {
@@ -37,12 +41,28 @@ const App = ({ Component, pageProps }: AppProps) => {
     };
   }, []);
 
+  useEffect(() => {
+    if (isMobile) {
+      setShowCursor(false);
+      return;
+    }
+
+    // Trì hoãn hiệu ứng trang trí để không tranh băng thông với LCP.
+    const w = window as any;
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(() => setShowCursor(true), { timeout: 2500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const id = window.setTimeout(() => setShowCursor(true), 2000);
+    return () => window.clearTimeout(id);
+  }, [isMobile]);
+
   return (
     <AuthProvider>
       <CookieConsentProvider>
         <ThemeProvider>
           <ConsentAwareAnalytics />
-          {!isMobile && <CanvasCursor />}
+          {showCursor && <CanvasCursor />}
           <div className="flex min-h-screen flex-col">
             {!isAdminPage && <Navbar />}
             <main className={`flex-1 ${!isAdminPage ? "" : "bg-gray-100"}`}>

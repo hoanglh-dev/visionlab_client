@@ -1,39 +1,18 @@
-import React, { ReactNode, useEffect, useState } from 'react';
+import React, { ReactNode } from 'react';
 
 type ThemeProviderProps = {
   children: ReactNode;
 };
 
+/**
+ * Theme được áp dụng bởi inline script trong `_document` trước khi React chạy.
+ * Provider này chỉ giữ children nguyên vẹn — trước đây nó bọc children trong
+ * một div `visibility: hidden` rồi đổi cấu trúc sau khi mount, khiến toàn bộ
+ * cây trang bị unmount/remount: mọi useEffect chạy 2 lần và nội dung bị hoãn
+ * vẽ ~900ms (LCP tăng mạnh).
+ */
 export function ThemeProvider({ children }: ThemeProviderProps) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    // Initialize theme on client-side
-    setMounted(true);
-    
-    try {
-      // Get theme preference
-      const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      
-      // Apply theme
-      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    } catch (error) {
-      console.error('Failed to initialize theme:', error);
-    }
-  }, []);
-
-  if (!mounted) {
-    // Return the children so the page is generated, but hide it initially
-    // to avoid flash of wrong theme
-    return <div style={{ visibility: 'hidden' }}>{children}</div>;
-  }
-
   return <>{children}</>;
 }
 
-export default ThemeProvider; 
+export default ThemeProvider;

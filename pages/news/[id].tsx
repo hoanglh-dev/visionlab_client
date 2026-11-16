@@ -379,10 +379,10 @@ const NewsDetailsPage = ({ initialNews }: { initialNews: NewsDetails | null }) =
                   width={1200}
                   height={600}
                   className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700"
-                  unoptimized={true}
+                  sizes="(max-width: 1200px) 100vw, 1200px"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
-                    target.src = "https://placehold.co/1200x600?text=News";
+                    target.src = "/placeholder.png";
                   }}
                 />
               </motion.div>

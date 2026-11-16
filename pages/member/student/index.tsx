@@ -88,18 +88,15 @@ export default function StudentPage() {
       >
         <div className="aspect-[4/3] relative overflow-hidden">
           <Image
-            src={
-              member.profileImageUrl ||
-              `https://placehold.co/300x225?text=${encodeURIComponent(member.fullName.trim())}`
-            }
+            src={member.profileImageUrl || "/placeholder.png"}
             alt={member.fullName}
             width={300}
             height={225}
             className="object-cover object-[center_20%] w-full h-full hover:scale-105 transition-transform duration-700"
-            unoptimized={true}
+            sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 320px"
             onError={(e) => {
               const target = e.target as HTMLImageElement;
-              target.src = `https://placehold.co/300x225?text=${encodeURIComponent(member.fullName.trim())}`;
+              target.src = "/placeholder.png";
             }}
           />
         </div>

@@ -158,10 +158,10 @@ export default function NewsPage({ initialNews = [] }: { initialNews?: NewsDto[]
                             width={400}
                             height={300}
                             className="object-cover w-full h-full"
-                            unoptimized={true}
+                            sizes="(max-width: 768px) 100vw, 400px"
                             onError={(e) => {
                               const target = e.target as HTMLImageElement;
-                              target.src = "https://placehold.co/400x300?text=News";
+                              target.src = "/placeholder.png";
                             }}
                           />
                         </div>
