@@ -2,7 +2,10 @@ import Seo from "@/components/Seo";
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 import { getAllMembers } from '@/pages/api/member';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { GetServerSideProps } from 'next';
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://api.visionlab.ai.vn/api';
 import { Input } from '@/components/ui/input';
 import { useDebounce } from '@/hooks/useDebounce';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -31,14 +34,22 @@ interface Member {
   } | null;
 }
 
-export default function FacultyPage() {
-  const [faculty, setFaculty] = useState<Member[]>([]);
-  const [loading, setLoading] = useState(true);
+type FacultyPageProps = { initialFaculty: Member[] };
+
+export default function FacultyPage({ initialFaculty }: FacultyPageProps) {
+  const [faculty, setFaculty] = useState<Member[]>(initialFaculty);
+  const [loading, setLoading] = useState(initialFaculty.length === 0);
+  const firstRun = useRef(initialFaculty.length > 0);
   const [searchKeyword, setSearchKeyword] = useState('');
   const debouncedSearch = useDebounce(searchKeyword, 400);
   const router = useRouter();
 
   useEffect(() => {
+    if (firstRun.current) {
+      firstRun.current = false;
+      return;
+    }
+
     const fetchFaculty = async () => {
       try {
         setLoading(true);
@@ -78,8 +89,8 @@ export default function FacultyPage() {
   return (
     <>
       <Seo
-        title="Supervisors & Mentors | CVAR Lab"
-        description="Faculty members and supervisors of CVAR Lab at FPT University."
+        title="Faculty & Supervisor | CVAR Lab, FPT University Can Tho"
+        description="Dr. Nguyen Dinh Vinh, director of CVAR Lab and Head of Information Technology at FPT University Can Tho Campus."
       />
 
       <div className="container mx-auto px-4 py-8">
@@ -96,7 +107,7 @@ export default function FacultyPage() {
               transition={{ delay: 0.2 }}
               className="mb-4 text-3xl md:text-4xl font-bold text-primary"
             >
-              Supervisor/Mentor
+              Faculty and Supervisor – CVAR Lab
             </motion.h1>
             
             <motion.p 
@@ -250,4 +261,19 @@ export default function FacultyPage() {
       </div>
     </>
   );
-} 
+}
+
+export const getServerSideProps: GetServerSideProps<FacultyPageProps> = async ({ res }) => {
+  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+
+  try {
+    const response = await fetch(`${API_BASE}/member?memberType=Faculty`, {
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) return { props: { initialFaculty: [] } };
+    const json = await response.json();
+    return { props: { initialFaculty: Array.isArray(json?.data) ? json.data : [] } };
+  } catch {
+    return { props: { initialFaculty: [] } };
+  }
+}; 

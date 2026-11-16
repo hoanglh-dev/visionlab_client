@@ -1,6 +1,10 @@
 import Seo from "@/components/Seo";
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { GetServerSideProps } from 'next';
+import { groupPublicationsByYearAndType } from '@/lib/publications';
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://api.visionlab.ai.vn/api';
 import { getPublicationsByTypeName } from '@/pages/api/publication';
 import { Input } from '@/components/ui/input';
 import { useDebounce } from '@/hooks/useDebounce';
@@ -43,17 +47,29 @@ interface PublicationsByType {
   [type: string]: Publication[];
 }
 
-export default function DomesticPublicationsPage() {
-  const [publications, setPublications] = useState<PublicationsByType>({});
-  const [loading, setLoading] = useState(true);
+type PublicationsPageProps = {
+  initialPublications: PublicationsByType;
+  initialYears: number[];
+};
+
+export default function DomesticPublicationsPage({ initialPublications, initialYears }: PublicationsPageProps) {
+  const [publications, setPublications] = useState<PublicationsByType>(initialPublications);
+  const [loading, setLoading] = useState(Object.keys(initialPublications).length === 0);
   const [searchKeyword, setSearchKeyword] = useState('');
   const [selectedType, setSelectedType] = useState<string>('Domestic');
   const [selectedYear, setSelectedYear] = useState<string>('all');
-  const [allAvailableYears, setAllAvailableYears] = useState<number[]>([]);
+  const [allAvailableYears, setAllAvailableYears] = useState<number[]>(initialYears);
+  const skipInitialYears = useRef(initialYears.length > 0);
+  const skipInitialPublications = useRef(Object.keys(initialPublications).length > 0);
   const debouncedSearch = useDebounce(searchKeyword, 400);
 
   // Fetch all years ONCE on mount (unfiltered)
   useEffect(() => {
+    if (skipInitialYears.current) {
+      skipInitialYears.current = false;
+      return;
+    }
+
     const fetchAllYears = async () => {
       try {
         const response = await getPublicationsByTypeName(selectedType, '', undefined);
@@ -73,6 +89,17 @@ export default function DomesticPublicationsPage() {
 
   // Fetch publications (filtered)
   useEffect(() => {
+    if (
+      skipInitialPublications.current &&
+      debouncedSearch === '' &&
+      selectedYear === 'all' &&
+      selectedType === 'Domestic'
+    ) {
+      skipInitialPublications.current = false;
+      return;
+    }
+    skipInitialPublications.current = false;
+
     const fetchPublications = async () => {
       try {
         setLoading(true);
@@ -82,22 +109,7 @@ export default function DomesticPublicationsPage() {
           selectedYear !== 'all' ? parseInt(selectedYear) : undefined
         );
         if (response.isSuccess) {
-          // Flatten the grouped data
-          const transformedData: PublicationsByType = {};
-          response.data.forEach(yearGroup => {
-            const year = yearGroup.key;
-            const yearPublications = yearGroup.value;
-            Object.entries(yearPublications).forEach(([typeName, pubs]) => {
-              if (Array.isArray(pubs)) {
-                const key = `${year} - ${typeName}`;
-                if (!transformedData[key]) {
-                  transformedData[key] = [];
-                }
-                transformedData[key] = [...transformedData[key], ...pubs];
-              }
-            });
-          });
-          setPublications(transformedData);
+          setPublications(groupPublicationsByYearAndType(response.data).groups);
         }
       } catch (err) {
         console.error('Error fetching publications:', err);
@@ -119,13 +131,13 @@ export default function DomesticPublicationsPage() {
   return (
     <>
       <Seo
-        title="Domestic Publications | CVAR Lab"
-        description="Domestic publications and conference papers by CVAR Lab members."
+        title="Domestic Publications | CVAR Lab, FPT University Can Tho"
+        description="Domestic journal and conference papers by CVAR Lab members at FPT University Can Tho."
       />
 
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="mb-4 text-3xl font-bold tracking-tight">Domestic Publications</h1>
+          <h1 className="mb-4 text-3xl font-bold tracking-tight">Domestic Publications – CVAR Lab</h1>
           <p className="text-muted-foreground mb-4">
             Our research has been published in top-tier domestic conferences and journals.
           </p>
@@ -306,4 +318,21 @@ export default function DomesticPublicationsPage() {
       </div>
     </>
   );
-} 
+}
+
+export const getServerSideProps: GetServerSideProps<PublicationsPageProps> = async ({ res }) => {
+  res.setHeader('Cache-Control', 'public, s-maxage=120, stale-while-revalidate=600');
+
+  try {
+    const response = await fetch(
+      `${API_BASE}/publication?publicationTypeName=Domestic`,
+      { headers: { Accept: 'application/json' } }
+    );
+    if (!response.ok) return { props: { initialPublications: {}, initialYears: [] } };
+    const json = await response.json();
+    const { groups, years } = groupPublicationsByYearAndType(json?.data || []);
+    return { props: { initialPublications: groups, initialYears: years } };
+  } catch {
+    return { props: { initialPublications: {}, initialYears: [] } };
+  }
+}; 

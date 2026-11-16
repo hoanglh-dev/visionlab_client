@@ -137,6 +137,9 @@ export default function Navbar() {
             <NavLink href="/news">
               News
             </NavLink>
+            <NavLink href="/about">
+              About
+            </NavLink>
             <NavLink href="/contact">
               Contact
             </NavLink>

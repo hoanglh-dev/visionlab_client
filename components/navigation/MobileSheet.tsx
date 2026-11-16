@@ -130,6 +130,12 @@ export default function MobileSheet() {
             News
           </MobileNavLink>
           <MobileNavLink 
+            href="/about" 
+            isActive={router.pathname === '/about'}
+          >
+            About
+          </MobileNavLink>
+          <MobileNavLink 
             href="/contact" 
             isActive={router.pathname === '/contact'}
           >

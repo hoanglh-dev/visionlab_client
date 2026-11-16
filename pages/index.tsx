@@ -1,5 +1,11 @@
 import Seo from "@/components/Seo";
 import {
+  directorPersonJsonLd,
+  organizationJsonLd,
+  websiteJsonLd,
+} from "@/lib/lab-schema";
+import { LAB } from "@/lib/lab";
+import {
   Card,
   CardContent,
   CardDescription,
@@ -166,33 +172,14 @@ export default function HomePage() {
         />
       </Head>
       <Seo
-        title="CVAR Lab - Computer Vision and AI Research"
-        description="CVAR Lab (Computer Vision and AI Research Group) at FPT University: research, publications, products, members and news in computer vision and artificial intelligence."
-        jsonLd={[{
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "CVAR Lab",
-          alternateName: "Computer Vision and AI Research Group",
-          url: "https://visionlab.ai.vn",
-          logo: "https://visionlab.ai.vn/og-default.jpg",
-          description:
-            "CVAR Lab conducts cutting-edge research in computer vision, machine learning and artificial intelligence.",
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "CVAR Lab",
-          url: "https://visionlab.ai.vn",
-          potentialAction: {
-            "@type": "SearchAction",
-            target: {
-              "@type": "EntryPoint",
-              urlTemplate: "https://visionlab.ai.vn/search?q={search_term_string}",
-            },
-            "query-input": "required name=search_term_string",
-          },
-        },
-      ]}
+        title="CVAR Lab – Computer Vision & AI Research | FPT University Can Tho"
+        description="CVAR Lab is the Computer Vision and AI Research Group at FPT University, Can Tho Campus, Vietnam. 50+ publications in computer vision, deep learning, intelligent transportation systems and medical AI."
+        keywords={LAB.keywords}
+        jsonLd={[
+          organizationJsonLd,
+          websiteJsonLd,
+          directorPersonJsonLd,
+        ]}
       />
 
       <main className="min-h-screen">
@@ -217,16 +204,19 @@ export default function HomePage() {
           </picture>
 
           <div className="container mx-auto px-4 relative z-10 text-center">
-            <h1 className="mb-6 text-5xl font-bold tracking-tighter md:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/80">
-              Computer Vision and AI Research Lab
+            <h1 className="mb-3 text-5xl font-bold tracking-tighter md:text-7xl bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/80">
+              CVAR Lab – Computer Vision and AI Research Group
             </h1>
-            <p className="mb-8 max-w-[800px] mx-auto text-lg text-muted-foreground/90 md:text-xl backdrop-blur-sm py-4">
-              The CVAR Lab conducts cutting-edge research in computer vision,
-              machine learning, and artificial intelligence. Our work spans from
-              theoretical foundations to practical applications in real-world
-              scenarios.
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-primary/80">
+              FPT University · Can Tho Campus · Vietnam
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
+            <p className="mb-6 max-w-[820px] mx-auto text-lg text-muted-foreground/90 md:text-xl backdrop-blur-sm py-4">
+              CVAR Lab is the Computer Vision and AI Research Group of FPT
+              University, Can Tho Campus. We conduct research in computer
+              vision, deep learning and intelligent systems, from theoretical
+              foundations to real-world applications.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
               <Button
                 asChild
                 size="lg"
@@ -237,6 +227,12 @@ export default function HomePage() {
                   <FiArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
+              <Link
+                href="/about"
+                className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+              >
+                About CVAR Lab
+              </Link>
             </div>
           </div>
         </section>

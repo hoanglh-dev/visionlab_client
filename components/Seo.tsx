@@ -15,6 +15,7 @@ export interface SeoProps {
   publishedTime?: string;
   modifiedTime?: string;
   noIndex?: boolean;
+  keywords?: readonly string[];
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -26,6 +27,7 @@ export default function Seo({
   publishedTime,
   modifiedTime,
   noIndex = false,
+  keywords,
   jsonLd,
 }: SeoProps) {
   const router = useRouter();
@@ -39,6 +41,9 @@ export default function Seo({
     <Head>
       <title>{title}</title>
       <meta name="description" content={desc} />
+      {keywords && keywords.length > 0 && (
+        <meta name="keywords" content={keywords.join(", ")} />
+      )}
       <link rel="canonical" href={canonical} />
       <link rel="alternate" type="application/rss+xml" title="CVAR Lab News" href={`${SITE_URL}/rss.xml`} />
       {noIndex && <meta name="robots" content="noindex, follow" />}

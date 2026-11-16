@@ -9,6 +9,7 @@ type SitemapItem = { path: string; lastmod?: string };
 // không đưa vào sitemap để tránh bị Google xếp vào "Page with redirect".
 const STATIC_PAGES: Array<{ path: string; priority: string; changefreq: string }> = [
   { path: "", priority: "1.0", changefreq: "weekly" },
+  { path: "/about", priority: "0.9", changefreq: "monthly" },
   { path: "/news", priority: "0.9", changefreq: "daily" },
   { path: "/products", priority: "0.9", changefreq: "weekly" },
   { path: "/publication/international", priority: "0.8", changefreq: "weekly" },

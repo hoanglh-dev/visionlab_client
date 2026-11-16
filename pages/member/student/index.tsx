@@ -2,7 +2,10 @@ import Seo from "@/components/Seo";
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 import { getAllMembers } from '@/pages/api/member';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { GetServerSideProps } from 'next';
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://api.visionlab.ai.vn/api';
 import { Input } from '@/components/ui/input';
 import { useDebounce } from '@/hooks/useDebounce';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -32,14 +35,22 @@ interface GroupedStudents {
   [key: string]: Member[];
 }
 
-export default function StudentPage() {
-  const [groupedStudents, setGroupedStudents] = useState<GroupedStudents>({});
-  const [loading, setLoading] = useState(true);
+type StudentPageProps = { initialStudents: GroupedStudents };
+
+export default function StudentPage({ initialStudents }: StudentPageProps) {
+  const [groupedStudents, setGroupedStudents] = useState<GroupedStudents>(initialStudents);
+  const [loading, setLoading] = useState(Object.keys(initialStudents).length === 0);
+  const firstRun = useRef(Object.keys(initialStudents).length > 0);
   const [searchKeyword, setSearchKeyword] = useState('');
   const debouncedSearch = useDebounce(searchKeyword, 400);
   const router = useRouter();
 
   useEffect(() => {
+    if (firstRun.current) {
+      firstRun.current = false;
+      return;
+    }
+
     const fetchStudents = async () => {
       try {
         setLoading(true);
@@ -171,8 +182,8 @@ export default function StudentPage() {
   return (
     <>
       <Seo
-        title="Students | CVAR Lab"
-        description="Current students conducting research at CVAR Lab."
+        title="Student Researchers | CVAR Lab, FPT University Can Tho"
+        description="30 student researchers working on computer vision, deep learning, NLP and AI applications at CVAR Lab, FPT University Can Tho."
       />
 
       <div className="container mx-auto px-4 py-8">
@@ -189,7 +200,7 @@ export default function StudentPage() {
               transition={{ delay: 0.2 }}
               className="mb-4 text-3xl md:text-4xl font-bold text-primary"
             >
-              Students
+              Student Researchers – CVAR Lab
             </motion.h1>
             
             <motion.p 
@@ -264,4 +275,20 @@ export default function StudentPage() {
       </div>
     </>
   );
-} 
+}
+
+export const getServerSideProps: GetServerSideProps<StudentPageProps> = async ({ res }) => {
+  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+
+  try {
+    const response = await fetch(`${API_BASE}/member?memberType=Student`, {
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) return { props: { initialStudents: {} } };
+    const json = await response.json();
+    const data = json?.data && typeof json.data === 'object' && !Array.isArray(json.data) ? json.data : {};
+    return { props: { initialStudents: data } };
+  } catch {
+    return { props: { initialStudents: {} } };
+  }
+}; 

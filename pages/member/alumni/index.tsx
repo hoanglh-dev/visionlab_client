@@ -2,7 +2,10 @@ import Seo from "@/components/Seo";
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 import { getAllMembers } from '@/pages/api/member';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { GetServerSideProps } from 'next';
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://api.visionlab.ai.vn/api';
 import { Input } from '@/components/ui/input';
 import { useDebounce } from '@/hooks/useDebounce';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -32,15 +35,24 @@ interface AlumniByYear {
   [year: string]: Member[];
 }
 
-export default function AlumniPage() {
+type AlumniPageProps = { initialAlumni: AlumniByYear };
+
+export default function AlumniPage({ initialAlumni }: AlumniPageProps) {
   const router = useRouter();
-  const [alumniByYear, setAlumniByYear] = useState<AlumniByYear>({});
-  const [loading, setLoading] = useState(true);
+  const initialYears = Object.keys(initialAlumni).sort((a, b) => Number(b) - Number(a));
+  const [alumniByYear, setAlumniByYear] = useState<AlumniByYear>(initialAlumni);
+  const [loading, setLoading] = useState(initialYears.length === 0);
   const [searchKeyword, setSearchKeyword] = useState('');
   const debouncedSearch = useDebounce(searchKeyword, 400);
-  const [yearOrder, setYearOrder] = useState<string[]>([]);
+  const [yearOrder, setYearOrder] = useState<string[]>(initialYears);
+  const firstRun = useRef(initialYears.length > 0);
 
   useEffect(() => {
+    if (firstRun.current) {
+      firstRun.current = false;
+      return;
+    }
+
     const fetchAlumni = async () => {
       try {
         setLoading(true);
@@ -174,8 +186,8 @@ export default function AlumniPage() {
   return (
     <>
       <Seo
-        title="Alumni | CVAR Lab"
-        description="Alumni of CVAR Lab and their achievements."
+        title="Alumni | CVAR Lab, FPT University Can Tho"
+        description="Former CVAR Lab members now working in academia, industry and research."
       />
 
       <div className="min-h-screen w-full bg-background">
@@ -193,7 +205,7 @@ export default function AlumniPage() {
                 transition={{ delay: 0.2 }}
                 className="mb-4 text-4xl md:text-5xl font-bold text-primary"
               >
-                Alumni
+                Alumni – CVAR Lab
               </motion.h1>
               
               <motion.p 
@@ -279,4 +291,20 @@ export default function AlumniPage() {
       </div>
     </>
   );
-} 
+}
+
+export const getServerSideProps: GetServerSideProps<AlumniPageProps> = async ({ res }) => {
+  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+
+  try {
+    const response = await fetch(`${API_BASE}/member?memberType=Alumni`, {
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) return { props: { initialAlumni: {} } };
+    const json = await response.json();
+    const data = json?.data && typeof json.data === 'object' && !Array.isArray(json.data) ? json.data : {};
+    return { props: { initialAlumni: data } };
+  } catch {
+    return { props: { initialAlumni: {} } };
+  }
+}; 

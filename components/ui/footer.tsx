@@ -3,11 +3,6 @@ import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
-  Facebook,
-  Twitter,
-  Instagram,
-  Linkedin,
-  Github,
   ArrowRight,
   Mail,
   MapPin,
@@ -43,44 +38,6 @@ export function Footer({ className }: React.HTMLAttributes<HTMLElement>) {
               research in computer vision, machine learning, and artificial
               intelligence.
             </p>
-            {/* Social Media Links */}
-            <div className="flex space-x-4 justify-center">
-              <a
-                href="https://twitter.com"
-                className="text-muted-foreground hover:text-foreground transition-colors duration-200"
-                aria-label="Twitter"
-              >
-                <Twitter className="h-5 w-5" />
-              </a>
-              <a
-                href="https://facebook.com"
-                className="text-muted-foreground hover:text-foreground transition-colors duration-200"
-                aria-label="Facebook"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a
-                href="https://instagram.com"
-                className="text-muted-foreground hover:text-foreground transition-colors duration-200"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a
-                href="https://github.com"
-                className="text-muted-foreground hover:text-foreground transition-colors duration-200"
-                aria-label="Github"
-              >
-                <Github className="h-5 w-5" />
-              </a>
-              <a
-                href="https://linkedin.com"
-                className="text-muted-foreground hover:text-foreground transition-colors duration-200"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
-            </div>
           </div>
 
           {/* Navigation Column */}
@@ -92,6 +49,13 @@ export function Footer({ className }: React.HTMLAttributes<HTMLElement>) {
                 className="text-muted-foreground hover:text-primary transition-colors duration-200 text-center"
               >
                 Home
+              </Link>
+
+              <Link
+                href="/about"
+                className="text-muted-foreground hover:text-primary transition-colors duration-200 text-center"
+              >
+                About
               </Link>
 
               <Link
@@ -155,10 +119,10 @@ export function Footer({ className }: React.HTMLAttributes<HTMLElement>) {
               <p className="flex items-center justify-center">
                 <Mail className="h-5 w-5 mr-2 text-primary/70 flex-shrink-0" />
                 <a
-                  href="mailto:vinhnd@aivnleaning.edu.vn"
+                  href="mailto:vinhnd29@fe.edu.vn"
                   className="hover:text-primary transition-colors duration-200"
                 >
-                  vinhnd@aivnleaning.edu.vn
+                  vinhnd29@fe.edu.vn
                 </a>
               </p>
               <p className="flex items-center justify-center">

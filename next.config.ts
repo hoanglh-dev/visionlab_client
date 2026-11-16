@@ -6,6 +6,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // llms.txt changes rarely; cache at the edge and in browsers.
+        source: "/llms.txt",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" },
+        ],
+      },
+      {
         // Static images rarely change; let browsers and the CDN cache them.
         source: "/:path*.(webp|avif|jpg|jpeg|png|gif|svg|ico)",
         headers: [
