@@ -1,0 +1,12 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "visionlab-www-redirect",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "routes": [
+    {
+      "pattern": "www.visionlab.ai.vn/*",
+      "zone_name": "visionlab.ai.vn"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+/_next/static/*
+  Cache-Control: public,max-age=31536000,immutable
+
+/hero-800.avif
+  Cache-Control: public,max-age=604800,stale-while-revalidate=86400
+/hero-1600.avif
+  Cache-Control: public,max-age=604800,stale-while-revalidate=86400
+/hero-800.webp
+  Cache-Control: public,max-age=604800,stale-while-revalidate=86400
+/hero-1600.webp
+  Cache-Control: public,max-age=604800,stale-while-revalidate=86400
+/logo.png
+  Cache-Control: public,max-age=604800,stale-while-revalidate=86400

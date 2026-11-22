@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "visionlab-client",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "images": {
+    "binding": "IMAGES"
+  },
+  "routes": [
+    {
+      "pattern": "visionlab.ai.vn/*",
+      "zone_name": "visionlab.ai.vn"
+    },
+    {
+      "pattern": "staging.visionlab.ai.vn",
+      "custom_domain": true
+    }
+  ]
+}
