@@ -14,6 +14,12 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          {
+            // Report-only until the policy is verified in the browser console.
+            key: "Content-Security-Policy-Report-Only",
+            value:
+              "default-src 'self'; img-src 'self' data: https://media.visionlab.ai.vn https://minui.visionlab.ai.vn https://placehold.co; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https://api.visionlab.ai.vn https://www.google-analytics.com; frame-src https://www.youtube.com https://drive.google.com; object-src 'none'; base-uri 'self'; form-action 'self'",
+          },
         ],
       },
       {

@@ -29,6 +29,7 @@ import { FiCode, FiFile, FiArrowLeft } from "react-icons/fi";
 import { Separator } from "@/components/ui/separator";
 import { motion } from "framer-motion";
 import NewsInteractions from "@/components/news/NewsInteractions";
+import { API_BASE } from '@/lib/apiBase';
 
 interface NewsDetails extends NewsDto {
   author?: {
@@ -403,9 +404,10 @@ const NewsDetailsPage = ({ initialNews }: { initialNews: NewsDetails | null }) =
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.7 }}
-              className="prose prose-lg dark:prose-invert max-w-none mb-12 bg-muted/30 p-8 rounded-2xl shadow-lg"
-              dangerouslySetInnerHTML={{ __html: news.content }}
-            />
+              className="prose prose-lg dark:prose-invert max-w-none mb-12 bg-muted/30 p-8 rounded-2xl shadow-lg whitespace-pre-line"
+            >
+              {news.content}
+            </motion.div>
 
             {news.publications && news.publications.length > 0 && (
               <motion.div
@@ -553,7 +555,6 @@ const NewsDetailsPage = ({ initialNews }: { initialNews: NewsDetails | null }) =
 
 export default NewsDetailsPage;
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.visionlab.ai.vn/api";
 
 export const getServerSideProps: GetServerSideProps = async ({ params, res }) => {
   res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
