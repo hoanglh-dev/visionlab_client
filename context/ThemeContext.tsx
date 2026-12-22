@@ -33,7 +33,6 @@ export const ThemeProvider: React.FC<{children: React.ReactNode}> = ({ children 
 
   const toggleTheme = () => {
     try {
-      console.log('ThemeContext: Toggling theme. Current:', theme);
       const newTheme = theme === 'light' ? 'dark' : 'light';
       setTheme(newTheme);
       localStorage.setItem('theme', newTheme);
@@ -43,7 +42,6 @@ export const ThemeProvider: React.FC<{children: React.ReactNode}> = ({ children 
       } else {
         document.documentElement.classList.remove('dark');
       }
-      console.log('ThemeContext: Theme toggled to:', newTheme);
     } catch (error) {
       console.error("Failed to toggle theme:", error);
     }

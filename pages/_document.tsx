@@ -38,7 +38,6 @@ export default function Document() {
                   }
                   
                   // Log for debugging
-                  console.log('Initial theme on page load:', darkMode ? 'dark' : 'light');
                 } catch (e) {
                   console.error('Failed to apply theme:', e);
                 }

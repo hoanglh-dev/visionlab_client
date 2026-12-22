@@ -41,8 +41,6 @@ const NewsInteractions: React.FC<NewsInteractionsProps> = ({
   initialReactions,
   initialCommentReactions,
 }) => {
-  console.log("NewsInteractions rendered with comments:", initialComments); // Debug log
-
   const { hasConsented, getUserToken } = useCookieConsent();
   const {
     loading,
@@ -180,7 +178,6 @@ const NewsInteractions: React.FC<NewsInteractionsProps> = ({
       return;
     }
 
-    console.log("Editing comment with ID:", commentId); // Debug log
     await editComment(commentId, editText);
     setEditingComment(null);
     setEditText("");
@@ -815,10 +812,6 @@ const NewsInteractions: React.FC<NewsInteractionsProps> = ({
                               size="sm"
                               variant="ghost"
                               onClick={() => {
-                                console.log(
-                                  "Edit button clicked for comment:",
-                                  comment
-                                ); // Debug log
                                 setEditingComment(comment.id);
                                 setEditText(comment.content);
                               }}

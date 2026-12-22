@@ -63,8 +63,6 @@ export const useNewsInteractions = (
       const response = await createComment(newsId, content, token, authorName);
       
       // Debug logging
-      console.log('createComment response:', response);
-      console.log('response.data (comment ID):', response.data);
       
       if (response.isSuccess) {
         // Add new comment to local state with the actual ID from server
@@ -77,7 +75,6 @@ export const useNewsInteractions = (
           isDeleted: false,
           createdAt: new Date().toISOString(),
         };
-        console.log('New comment object:', newComment);
         setComments(prev => [...prev, newComment]);
       }
       return response;
@@ -91,8 +88,6 @@ export const useNewsInteractions = (
 
   const editComment = useCallback(async (commentId: string, content: string) => {
     try {
-      console.log('Hook editComment called with commentId:', commentId); // Debug log
-      
       if (!commentId) {
         throw new Error('Comment ID is required');
       }
@@ -126,8 +121,6 @@ export const useNewsInteractions = (
       setError(null);
       
       // Debug logging
-      console.log('removeComment called with commentId:', commentId);
-      console.log('Current comments:', comments);
       
       if (!commentId) {
         throw new Error('Comment ID is required');
@@ -138,15 +131,12 @@ export const useNewsInteractions = (
         comment => comment.id === commentId && !comment.isDeleted
       );
       
-      console.log('Found existing comment:', existingComment);
       
       if (!existingComment) {
         throw new Error('Comment not found');
       }
       
-      console.log('Calling deleteComment API with ID:', commentId);
       const response = await deleteComment(commentId);
-      console.log('deleteComment API response:', response);
       
       if (response.isSuccess) {
         // Mark comment as deleted in local state
@@ -184,8 +174,6 @@ export const useNewsInteractions = (
       const response = await createReply(newsId, commentId, content, token, authorName);
       
       // Debug logging
-      console.log('createReply response:', response);
-      console.log('response.data (reply ID):', response.data);
       
       if (response.isSuccess) {
         // Add new reply to local state with the actual ID from server
@@ -198,7 +186,6 @@ export const useNewsInteractions = (
           isDeleted: false,
           createdAt: new Date().toISOString(),
         };
-        console.log('New reply object:', newReply);
         setReplies(prev => [...prev, newReply]);
       }
       return response;
@@ -241,8 +228,6 @@ export const useNewsInteractions = (
       setError(null);
       
       // Debug logging
-      console.log('removeReply called with replyId:', replyId);
-      console.log('Current replies:', replies);
       
       if (!replyId) {
         throw new Error('Reply ID is required');
@@ -253,15 +238,12 @@ export const useNewsInteractions = (
         reply => reply.id === replyId && !reply.isDeleted
       );
       
-      console.log('Found existing reply:', existingReply);
       
       if (!existingReply) {
         throw new Error('Reply not found');
       }
       
-      console.log('Calling deleteReply API with replyId:', replyId);
       const response = await deleteReply(replyId);
-      console.log('deleteReply API response:', response);
       
       if (response.isSuccess) {
         // Mark reply as deleted in local state
@@ -296,15 +278,12 @@ export const useNewsInteractions = (
           !reaction.isDeleted
       );
       
-      console.log('Existing reaction found:', existingReaction);
       
       if (existingReaction) {
         // User already has a reaction, update it
-        console.log('Updating existing reaction from', existingReaction.reactionType, 'to', reactionType);
         
         // Use updateReaction API instead of delete + create
         const updateResponse = await updateReaction(existingReaction.id, reactionType, token);
-        console.log('updateReaction response:', updateResponse);
         
         if (updateResponse.isSuccess) {
           // Update reaction in local state
@@ -319,12 +298,9 @@ export const useNewsInteractions = (
         return updateResponse;
       } else {
         // User doesn't have any reaction, create new one
-        console.log('Creating new reaction:', reactionType);
         const response = await createReaction(newsId, reactionType, token);
         
         // Debug logging
-        console.log('createReaction response:', response);
-        console.log('response.data (reaction ID):', response.data);
         
         if (response.isSuccess) {
           // Add new reaction to local state with the actual ID from server
@@ -336,7 +312,6 @@ export const useNewsInteractions = (
             isDeleted: false,
             createdAt: new Date().toISOString(),
           };
-          console.log('New reaction object:', newReaction);
           setReactions(prev => [...prev, newReaction]);
         }
         return response;
@@ -356,9 +331,6 @@ export const useNewsInteractions = (
       const token = getToken();
       
       // Debug logging
-      console.log('removeReaction called with reactionType:', reactionType);
-      console.log('Current reactions:', reactions);
-      console.log('User token:', token);
       
       // Find the reaction ID based on reactionType and user token
       const existingReaction = reactions.find(
@@ -368,15 +340,12 @@ export const useNewsInteractions = (
           !reaction.isDeleted
       );
       
-      console.log('Found existing reaction:', existingReaction);
       
       if (!existingReaction) {
         throw new Error('Reaction not found');
       }
       
-      console.log('Calling removeReactionApi with ID:', existingReaction.id);
       const response = await removeReactionApi(existingReaction.id);
-      console.log('removeReactionApi response:', response);
       
       if (response.isSuccess) {
         // Mark reaction as deleted in local state
@@ -412,15 +381,12 @@ export const useNewsInteractions = (
           !reaction.isDeleted
       );
       
-      console.log('Existing comment reaction found:', existingCommentReaction);
       
       if (existingCommentReaction) {
         // User already has a reaction for this comment, update it
-        console.log('Updating existing comment reaction from', existingCommentReaction.reactionType, 'to', reactionType);
         
         // Use updateCommentReaction API
         const updateResponse = await updateCommentReaction(existingCommentReaction.id, reactionType, token);
-        console.log('updateCommentReaction response:', updateResponse);
         
         if (updateResponse.isSuccess) {
           // Update reaction in local state
@@ -435,12 +401,9 @@ export const useNewsInteractions = (
         return updateResponse;
       } else {
         // User doesn't have any reaction for this comment, create new one
-        console.log('Creating new comment reaction:', reactionType);
         const response = await createCommentReaction(commentId, reactionType, token);
         
         // Debug logging
-        console.log('createCommentReaction response:', response);
-        console.log('response.data (comment reaction ID):', response.data);
         
         if (response.isSuccess) {
           // Add new comment reaction to local state with the actual ID from server
@@ -452,7 +415,6 @@ export const useNewsInteractions = (
             isDeleted: false,
             createdAt: new Date().toISOString(),
           };
-          console.log('New comment reaction object:', newCommentReaction);
           setCommentReactions(prev => [...prev, newCommentReaction]);
         }
         return response;
@@ -471,8 +433,6 @@ export const useNewsInteractions = (
       setError(null);
       
       // Debug logging
-      console.log('removeCommentReaction called with commentReactionId:', commentReactionId);
-      console.log('Current comment reactions:', commentReactions);
       
       // Find the comment reaction by ID
       const existingCommentReaction = commentReactions.find(
@@ -481,15 +441,12 @@ export const useNewsInteractions = (
           !reaction.isDeleted
       );
       
-      console.log('Found existing comment reaction:', existingCommentReaction);
       
       if (!existingCommentReaction) {
         throw new Error('Comment reaction not found');
       }
       
-      console.log('Calling deleteCommentReaction API with commentReactionId:', commentReactionId);
       const response = await deleteCommentReaction(commentReactionId);
-      console.log('deleteCommentReaction API response:', response);
       
       if (response.isSuccess) {
         // Mark comment reaction as deleted in local state

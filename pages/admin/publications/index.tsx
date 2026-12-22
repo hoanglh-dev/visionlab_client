@@ -405,7 +405,6 @@ const PublicationsManagement = () => {
 
   // Handle member removal
   const handleMemberRemove = (memberId: string) => {
-    console.log('Removing member:', memberId);
     const updatedMembers = selectedMembers.filter(m => m.id !== memberId);
     setSelectedMembers(updatedMembers);
     setFormData(prev => ({

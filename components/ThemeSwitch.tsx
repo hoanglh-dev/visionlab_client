@@ -47,7 +47,6 @@ export function ThemeSwitch() {
       detail: { theme: newDarkMode ? 'dark' : 'light' }
     }));
     
-    console.log('Theme toggled to:', newDarkMode ? 'dark' : 'light');
   };
 
   // Don't render anything on first mount to avoid hydration issues

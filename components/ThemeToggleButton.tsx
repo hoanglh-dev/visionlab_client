@@ -46,7 +46,6 @@ export function ThemeToggleButton() {
       detail: { theme: newDarkMode ? 'dark' : 'light' }
     }));
     
-    console.log('Theme toggled to:', newDarkMode ? 'dark' : 'light');
   };
   
   if (!mounted) return null;
