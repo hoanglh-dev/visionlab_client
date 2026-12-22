@@ -1,5 +1,4 @@
 import axios from "axios";
-import Cookies from "js-cookie";
 
 const instance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL || "https://api.visionlab.ai.vn/api",
@@ -10,20 +9,6 @@ interface ErrorResponse {
   status?: number;
   headers?: any;
 }
-
-// Add a request interceptor to include the token in headers
-instance.interceptors.request.use(
-  (config) => {
-    const token = Cookies.get("token");
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => {
-    return Promise.reject(error);
-  }
-);
 
 // Add a response interceptor for handling errors
 instance.interceptors.response.use(

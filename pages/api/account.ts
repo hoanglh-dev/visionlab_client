@@ -13,7 +13,6 @@ export interface AccountData {
 }
 
 export interface LoginResponseData {
-  token: string;
   account: AccountData;
 }
 
@@ -43,14 +42,19 @@ export const register = async (userData: RegisterRequest): Promise<ApiResponse<L
   return response.data;
 };
 
+// Current session (the API reads the HttpOnly cookie)
+export const me = async (): Promise<ApiResponse<AccountData>> => {
+  const response = await axiosInstance.get("/account/me");
+  return response.data;
+};
+
+// Clear the session cookie
+export const logout = async (): Promise<ApiResponse<null>> => {
+  const response = await axiosInstance.post("/account/logout");
+  return response.data;
+};
+
 // Check if user is admin
 export const isAdmin = (user: any) => {
   return user?.role === "Admin";
-};
-
-// Logout (client-side only)
-export const logout = () => {
-  // This is just a placeholder for any client-side logout logic
-  // The actual token removal would be handled in the auth context
-  return true;
 }; 

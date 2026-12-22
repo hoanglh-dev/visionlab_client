@@ -26,7 +26,7 @@ Editors manage publications, news, members and products from the same app. The d
 
 ## Run locally
 
-Use a local VisionLab API on port 8787. Copy `.env.example` to `.env.local` to point the app at it. Without an override, the app uses the live API.
+Use a local VisionLab API on port 8787. Copy `.env.example` to `.env.local` to point the app at it. Keep the API on `localhost` (not `127.0.0.1`) so the session cookie is same-site. Without an override, the app uses the live API.
 
 ```sh
 npm ci

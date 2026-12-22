@@ -1,8 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/router';
-import { login as loginApi, LoginRequest } from '@/pages/api/account';
-import Cookies from 'js-cookie';
-import { jwtDecode } from 'jwt-decode';
+import { login as loginApi, logout as logoutApi, me as meApi, LoginRequest } from '@/pages/api/account';
 
 // API response from server
 interface User {
@@ -16,7 +14,7 @@ interface AuthContextType {
   user: User | null;
   loading: boolean;
   login: (credentials: LoginRequest) => Promise<boolean>;
-  logout: () => void;
+  logout: () => Promise<void>;
   isAdmin: boolean;
 }
 
@@ -27,28 +25,28 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
-  // Check if user is authenticated on mount
+  // Restore the session from the HttpOnly cookie through the API.
   useEffect(() => {
-    const initAuth = () => {
+    const initAuth = async () => {
       try {
-        const token = Cookies.get('token');
-        if (!token) {
+        const response = await meApi();
+        if (response?.isSuccess && response.data) {
+          const account = response.data;
+          const userData: User = {
+            id: account.id,
+            email: account.email,
+            name: account.name,
+            role: account.role
+          };
+          setUser(userData);
+          localStorage.setItem('user', JSON.stringify(userData));
+        } else {
           setUser(null);
-          return;
+          localStorage.removeItem('user');
         }
-        const claims = jwtDecode<{ userid?: string; email?: string; name?: string; role?: string }>(token);
-        const userData: User = {
-          id: claims.userid ?? '',
-          email: claims.email ?? '',
-          name: claims.name ?? '',
-          role: claims.role
-        };
-        setUser(userData);
-        localStorage.setItem('user', JSON.stringify(userData));
       } catch (error) {
         console.error('Failed to restore session:', error);
         setUser(null);
-        Cookies.remove('token');
         localStorage.removeItem('user');
       } finally {
         setLoading(false);
@@ -64,28 +62,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setLoading(true);
       const response = await loginApi(credentials);
 
-      // The response structure from the server
       if (response.isSuccess && response.data) {
-        const { token, account } = response.data;
-        
-        // Add a role for testing purposes if not present
+        const { account } = response.data;
         const userData: User = {
           id: account.id,
           email: account.email,
           name: account.name,
           role: account.role
         };
-        
-        // Save token in cookie
-        Cookies.set('token', token);
-        
-        // Save user in localStorage
+
+        // The API owns the HttpOnly session cookie; only display data stays here.
         localStorage.setItem('user', JSON.stringify(userData));
-        
+
         setUser(userData);
         return true;
       }
-      
+
       return false;
     } catch (error) {
       console.error('Login failed:', error);
@@ -96,16 +88,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   // Logout function - use useCallback to prevent unnecessary re-renders
-  const logout = useCallback(() => {
-    // Remove token from cookie
-    Cookies.remove('token');
-    
-    // Remove user from localStorage
+  const logout = useCallback(async () => {
+    try {
+      await logoutApi();
+    } catch (error) {
+      console.error('Logout failed:', error);
+    }
+
     localStorage.removeItem('user');
-    
     setUser(null);
-    
-    // Redirect to login page
     router.push('/admin/login');
   }, [router]);
 
@@ -129,4 +120,4 @@ export const useAuth = (): AuthContextType => {
     throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;
-}; 
+};
