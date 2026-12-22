@@ -4,7 +4,7 @@
 
 [Visit VisionLab](https://visionlab.ai.vn/) · Next.js · TypeScript · OpenNext
 
-Researchers browse the lab’s publications, people and projects. Editors maintain those records in a dashboard. The same publication appears on its own page, in search results and on author profiles.
+Researchers browse the lab’s publications, people and projects. Editors maintain those records in a dashboard. The same publication appears on its own page, in search results and on author profiles. The lab is CVAR Lab, the Computer Vision and AI Research Group at FPT University Can Tho.
 
 ![VisionLab home page](public/readme/home.png)
 
