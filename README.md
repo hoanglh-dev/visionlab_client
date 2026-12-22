@@ -18,6 +18,12 @@ The portal started in 2025 and now runs on Cloudflare Workers through OpenNext. 
 
 ![Publication detail page](public/readme/publication.png)
 
+## Editor dashboard
+
+Editors manage publications, news, members and products from the same app. The dashboard authenticates against the API with a JWT and is not publicly demoed; the screenshot uses a local demo database.
+
+![Publications management](public/readme/admin-publications.png)
+
 ## Run locally
 
 Use a local VisionLab API on port 8787. Copy `.env.example` to `.env.local` to point the app at it. Without an override, the app uses the live API.
