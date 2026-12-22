@@ -8,8 +8,6 @@ export interface LoginRequest {
 export interface AccountData {
   id: string;
   email: string;
-  password: string;
-  salt: string;
   name: string;
   role?: string;
 }

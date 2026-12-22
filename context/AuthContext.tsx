@@ -56,9 +56,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       setLoading(true);
       const response = await loginApi(credentials);
-      
-      console.log("Login response:", response);
-      
+
       // The response structure from the server
       if (response.isSuccess && response.data) {
         const { token, account } = response.data;
