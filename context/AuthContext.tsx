@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { useRouter } from 'next/router';
 import { login as loginApi, LoginRequest } from '@/pages/api/account';
 import Cookies from 'js-cookie';
+import { jwtDecode } from 'jwt-decode';
 
 // API response from server
 interface User {
@@ -31,16 +32,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const initAuth = () => {
       try {
         const token = Cookies.get('token');
-        const storedUser = localStorage.getItem('user');
-        
-        if (token && storedUser) {
-          const parsedUser = JSON.parse(storedUser);
-          setUser(parsedUser);
+        if (!token) {
+          setUser(null);
+          return;
         }
+        const claims = jwtDecode<{ userid?: string; email?: string; name?: string; role?: string }>(token);
+        const userData: User = {
+          id: claims.userid ?? '',
+          email: claims.email ?? '',
+          name: claims.name ?? '',
+          role: claims.role
+        };
+        setUser(userData);
+        localStorage.setItem('user', JSON.stringify(userData));
       } catch (error) {
-        console.error('Failed to parse user data:', error);
+        console.error('Failed to restore session:', error);
         setUser(null);
-        // Clear invalid data
         Cookies.remove('token');
         localStorage.removeItem('user');
       } finally {

@@ -24,11 +24,6 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL('/admin/login', request.url));
   }
   
-  // If user is already logged in and trying to access login page, redirect to dashboard
-  if (path === '/admin/login' && token) {
-    return NextResponse.redirect(new URL('/admin/dashboard', request.url));
-  }
-  
   // Continue with the request otherwise
   return NextResponse.next();
 }
