@@ -5,16 +5,7 @@ import { legacyRedirects } from "./lib/legacyRedirects";
 const nextConfig: NextConfig = {
   reactStrictMode: false,
   async headers() {
-    const stagingHeaders = process.env.NEXT_PUBLIC_STAGING === "1"
-      ? [
-          {
-            source: "/:path*",
-            headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-          },
-        ]
-      : [];
     return [
-      ...stagingHeaders,
       {
         // llms.txt changes rarely; cache at the edge and in browsers.
         source: "/llms.txt",

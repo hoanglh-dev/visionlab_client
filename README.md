@@ -23,4 +23,4 @@ Visit http://localhost:3000. Run `npx tsc --noEmit` and `npm run build` to check
 
 ## Deployment
 
-The main application and the [www redirect](cloudflare/www-redirect/src/index.js) run as separate Workers. Production and staging use separate Wrangler configurations. The deployment scripts target live resources and are unnecessary for local development.
+The main application and the [www redirect](cloudflare/www-redirect/src/index.js) run as separate Workers. The deployment scripts target live resources and are unnecessary for local development.
