@@ -24,7 +24,7 @@ import {
   NewsReplyDto,
   NewsReactionDto,
   CommentReactionDto,
-} from "@/pages/api/news-comment";
+} from "@/lib/api/news-comment";
 
 interface NewsInteractionsProps {
   newsId: string;

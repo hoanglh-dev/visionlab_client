@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import AdminLayout from '@/components/layout/AdminLayout';
 import Head from 'next/head';
-import { getNews, deleteNews, createNews, updateNews, uploadNewsImage, NewsDto, NewsReqDto } from '@/pages/api/news';
+import { getNews, deleteNews, createNews, updateNews, uploadNewsImage, NewsDto, NewsReqDto } from '@/lib/api/news';
 import { format } from 'date-fns';
 import { FiEdit, FiTrash2, FiPlus, FiSearch, FiCalendar, FiMapPin, FiImage, FiMessageCircle, FiTag, FiCheck, FiX } from 'react-icons/fi';
 import { 
@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
-import { getAllCategories, createCategory } from '@/pages/api/news-category';
+import { getAllCategories, createCategory } from '@/lib/api/news-category';
 import Image from 'next/image';
 
 const NewsManagement: React.FC = () => {

@@ -1,6 +1,6 @@
 import axios from "axios";
 import { optimizeImage } from "@/lib/optimizeImage";
-import axiosInstance from "@/pages/api/customize-axios";
+import axiosInstance from "@/lib/api/customize-axios";
 
 export interface MemberDto {
   id: string;

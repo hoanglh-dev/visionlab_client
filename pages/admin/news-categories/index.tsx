@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import AdminLayout from '@/components/layout/AdminLayout';
 import Head from 'next/head';
 import Link from 'next/link';
-import { getAllCategories, deleteCategory, NewsCategoryDto } from '@/pages/api/news-category';
+import { getAllCategories, deleteCategory, NewsCategoryDto } from '@/lib/api/news-category';
 import { format } from 'date-fns';
 
 const NewsCategoriesManagement: React.FC = () => {

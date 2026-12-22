@@ -3,7 +3,7 @@ import Seo from "@/components/Seo";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { getNews, NewsDto } from '@/pages/api/news';
+import { getNews, NewsDto } from '@/lib/api/news';
 import { useState, useEffect, useRef } from 'react';
 import { format } from 'date-fns';
 import { Input } from '@/components/ui/input';

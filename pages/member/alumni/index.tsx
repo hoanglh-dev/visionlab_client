@@ -1,7 +1,7 @@
 import Seo from "@/components/Seo";
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
-import { getAllMembers } from '@/pages/api/member';
+import { getAllMembers } from '@/lib/api/member';
 import { useEffect, useRef, useState } from 'react';
 import type { GetServerSideProps } from 'next';
 

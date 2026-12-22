@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/context/AuthContext';
-import { LoginRequest } from '@/pages/api/account';
+import { LoginRequest } from '@/lib/api/account';
 import Head from 'next/head';
 
 const AdminLogin: React.FC = () => {

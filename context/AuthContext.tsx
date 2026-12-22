@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/router';
-import { login as loginApi, logout as logoutApi, me as meApi, LoginRequest } from '@/pages/api/account';
+import { login as loginApi, logout as logoutApi, me as meApi, LoginRequest } from '@/lib/api/account';
 
 // API response from server
 interface User {

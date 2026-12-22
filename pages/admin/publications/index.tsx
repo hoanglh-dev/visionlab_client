@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import AdminLayout from '@/components/layout/AdminLayout';
 import Head from 'next/head';
-import { getAllPublications, deletePublication, PublicationDto, createPublication, updatePublication } from '@/pages/api/publication';
+import { getAllPublications, deletePublication, PublicationDto, createPublication, updatePublication } from '@/lib/api/publication';
 import { format } from 'date-fns';
 import { FiEdit, FiTrash2, FiPlus, FiSearch, FiCalendar, FiBookOpen, FiUsers } from 'react-icons/fi';
 import { Button } from '@/components/ui/button';
@@ -14,8 +14,8 @@ import {
   DialogTitle,
   DialogFooter
 } from '@/components/ui/dialog';
-import { getAllPublicationTypes, PublicationTypeDto } from '@/pages/api/publication-type';
-import { getAllMembers } from '@/pages/api/member';
+import { getAllPublicationTypes, PublicationTypeDto } from '@/lib/api/publication-type';
+import { getAllMembers } from '@/lib/api/member';
 import debounce from 'lodash/debounce';
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, DragEndEvent } from '@dnd-kit/core';
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';

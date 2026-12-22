@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { getMemberById } from '@/pages/api/member'
+import { getMemberById } from '@/lib/api/member'
 import type { GetServerSideProps } from "next";
 import Seo, { SITE_URL } from "@/components/Seo";
 import { breadcrumbJsonLd } from "@/lib/breadcrumbs";

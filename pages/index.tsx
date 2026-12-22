@@ -16,9 +16,9 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Head from "next/head";
 import { useEffect, useState } from "react";
-import { getNews, type NewsDto } from "@/pages/api/news";
-import { getRecentPublications } from "@/pages/api/publication";
-import { getAllMembers } from "@/pages/api/member";
+import { getNews, type NewsDto } from "@/lib/api/news";
+import { getRecentPublications } from "@/lib/api/publication";
+import { getAllMembers } from "@/lib/api/member";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {

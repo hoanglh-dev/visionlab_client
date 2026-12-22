@@ -4,7 +4,7 @@ import { breadcrumbJsonLd } from "@/lib/breadcrumbs";
 import UserAvatar from "@/components/ui/UserAvatar";
 import { useRouter } from 'next/router'
 import { useEffect, useState } from 'react'
-import { getPublicationById } from '@/pages/api/publication'
+import { getPublicationById } from '@/lib/api/publication'
 import { format } from 'date-fns'
 import { FiCalendar, FiBookOpen, FiExternalLink } from 'react-icons/fi'
 import Image from 'next/image'

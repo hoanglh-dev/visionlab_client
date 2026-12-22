@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import AdminLayout from '@/components/layout/AdminLayout';
 import Head from 'next/head';
-import { getProducts, deleteProduct, createProduct, updateProduct } from '@/pages/api/products';
+import { getProducts, deleteProduct, createProduct, updateProduct } from '@/lib/api/products';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';

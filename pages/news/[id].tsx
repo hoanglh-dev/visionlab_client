@@ -3,14 +3,14 @@ import Seo, { SITE_URL } from "@/components/Seo";
 import { breadcrumbJsonLd } from "@/lib/breadcrumbs";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { getNewsById, NewsDto } from "@/pages/api/news";
-import { PublicationDto } from "@/pages/api/publication";
+import { getNewsById, NewsDto } from "@/lib/api/news";
+import { PublicationDto } from "@/lib/api/publication";
 import {
   NewsCommentDto,
   NewsReplyDto,
   NewsReactionDto,
   CommentReactionDto,
-} from "@/pages/api/news-comment";
+} from "@/lib/api/news-comment";
 import { formatDate } from "@/lib/utils";
 import {
   Card,

@@ -1,4 +1,4 @@
-import axiosInstance from "@/pages/api/customize-axios";
+import axiosInstance from "@/lib/api/customize-axios";
 
 export interface LoginRequest {
   email: string;

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { GetServerSideProps } from 'next';
 import { groupPublicationsByYearAndType } from '@/lib/publications';
 
-import { getPublicationsByTypeName } from '@/pages/api/publication';
+import { getPublicationsByTypeName } from '@/lib/api/publication';
 import { Input } from '@/components/ui/input';
 import { useDebounce } from '@/hooks/useDebounce';
 import { FiExternalLink, FiCode, FiCalendar, FiFileText, FiUsers } from 'react-icons/fi';

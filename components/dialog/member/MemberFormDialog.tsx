@@ -19,7 +19,7 @@ import {
   FacultyCreateDto,
   AlumnusCreateDto,
   deleteMemberImage 
-} from '@/pages/api/member';
+} from '@/lib/api/member';
 
 interface MemberFormDialogProps {
   open: boolean;

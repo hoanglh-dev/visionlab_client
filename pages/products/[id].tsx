@@ -7,8 +7,8 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowLeft, FiExternalLink, FiCalendar, FiYoutube, FiFile } from 'react-icons/fi';
 import { Button } from '@/components/ui/button';
-import { getProductById } from '@/pages/api/products';
-import { Product } from '@/pages/api/products';
+import { getProductById } from '@/lib/api/products';
+import { Product } from '@/lib/api/products';
 import { API_BASE } from '@/lib/apiBase';
 
 // Helper function to check if URL is YouTube

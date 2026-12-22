@@ -1,6 +1,6 @@
 import type { GetServerSideProps } from 'next';
 import { useEffect, useMemo, useState } from 'react';
-import { getProducts, Product } from '@/pages/api/products';
+import { getProducts, Product } from '@/lib/api/products';
 import { motion } from 'framer-motion';
 import { FiSearch, FiExternalLink, FiCalendar, FiArrowRight } from 'react-icons/fi';
 import { Input } from '@/components/ui/input';

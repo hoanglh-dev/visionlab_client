@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import AdminLayout from '@/components/layout/AdminLayout';
 import Head from 'next/head';
-import { getAllMembers, deleteMember, createMember, updateMember, uploadMemberImage, MemberDto, MemberCreateDto, MemberUpdateDto, getMemberById } from '@/pages/api/member';
+import { getAllMembers, deleteMember, createMember, updateMember, uploadMemberImage, MemberDto, MemberCreateDto, MemberUpdateDto, getMemberById } from '@/lib/api/member';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
