@@ -1,8 +1,14 @@
 # VisionLab · Research portal
 
+[![CI](https://github.com/hoanglh-dev/visionlab_client/actions/workflows/ci.yml/badge.svg)](https://github.com/hoanglh-dev/visionlab_client/actions/workflows/ci.yml)
+
 [Visit VisionLab](https://visionlab.ai.vn/) · Next.js · TypeScript · OpenNext
 
 Researchers browse the lab’s publications, people and projects. Editors maintain those records in a dashboard. The same publication appears on its own page, in search results and on author profiles.
+
+![VisionLab home page](public/readme/home.png)
+
+The portal started in 2025 and now runs on Cloudflare Workers through OpenNext. Its public history was consolidated for release, so the commit list is shorter than the development timeline.
 
 ## Follow a publication
 
@@ -10,16 +16,18 @@ Researchers browse the lab’s publications, people and projects. Editors mainta
 2. The [API client](pages/api/publication.ts) sends the record to the lab backend.
 3. The [detail page](pages/publication/%5Bid%5D.tsx) renders the research record on the server. [Redirects](lib/slugRedirect.ts) keep older URLs useful when titles change.
 
+![Publication detail page](public/readme/publication.png)
+
 ## Run locally
 
-Use a local VisionLab API on port 8787. In a fresh clone, set `NEXT_PUBLIC_API_URL=http://127.0.0.1:8787/api` in `.env.local` before starting Next.js. Without an override, the app uses the live API.
+Use a local VisionLab API on port 8787. Copy `.env.example` to `.env.local` to point the app at it. Without an override, the app uses the live API.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Visit http://localhost:3000. Run `npx tsc --noEmit` and `npm run build` to check the application. An empty local database has no lab records or editor accounts.
+Visit http://localhost:3000. Run `npx tsc --noEmit`, `npm test` and `npm run build` to check the application. An empty local database has no lab records or editor accounts.
 
 ## Deployment
 
