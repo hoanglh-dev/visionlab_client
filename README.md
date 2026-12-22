@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/hoanglh-dev/visionlab_client/actions/workflows/ci.yml/badge.svg)](https://github.com/hoanglh-dev/visionlab_client/actions/workflows/ci.yml)
 
-[Visit VisionLab](https://visionlab.ai.vn/) · Next.js · TypeScript · OpenNext
+[Visit VisionLab](https://visionlab.ai.vn/) · [API repository](https://github.com/hoanglh-dev/visionlab_api) · Next.js · TypeScript · OpenNext
 
 Researchers browse the lab’s publications, people and projects. Editors maintain those records in a dashboard. The same publication appears on its own page, in search results and on author profiles. The lab is CVAR Lab, the Computer Vision and AI Research Group at FPT University Can Tho.
 
