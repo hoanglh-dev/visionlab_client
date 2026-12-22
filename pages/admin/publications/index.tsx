@@ -83,7 +83,7 @@ const PublicationsManagement = () => {
         // Response data is now grouped by year and publication type
         const allPublications: PublicationDto[] = [];
         // Flatten the grouped data
-        response.data.forEach(yearGroup => {
+        response.data.forEach((yearGroup: any) => {
           // Each yearGroup has a key (year) and value (object with publication types)
           const yearPublications = yearGroup.value;
           // Iterate through each publication type in the year
@@ -205,7 +205,7 @@ const PublicationsManagement = () => {
       // Match authorDetails with members
       const matchedMembers = publication.authorDetails
         .map(authorDetail => {
-          const member = members.find(m => m.id === authorDetail.memberId);
+          const member = members.find((m: any) => m.id === authorDetail.memberId);
           return member ? {
             id: member.id,
             fullName: member.fullName,
@@ -420,7 +420,7 @@ const PublicationsManagement = () => {
   };
 
   // Add SortableMember component
-  const SortableMember = ({ member, onRemove }) => {
+  const SortableMember = ({ member, onRemove }: { member: any; onRemove: (id: string) => void }) => {
     const {
       attributes,
       listeners,

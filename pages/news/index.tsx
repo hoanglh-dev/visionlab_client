@@ -12,8 +12,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import { FiCalendar, FiMapPin, FiClock } from 'react-icons/fi';
+import { API_BASE } from '@/lib/apiBase';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://api.visionlab.ai.vn/api';
 
 export default function NewsPage({ initialNews = [] }: { initialNews?: NewsDto[] }) {
   const [news, setNews] = useState<NewsDto[]>(initialNews);

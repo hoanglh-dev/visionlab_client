@@ -1,6 +1,6 @@
 import type { GetServerSideProps } from 'next';
+import { API_BASE } from './apiBase';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://api.visionlab.ai.vn/api';
 const GUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const detailPageRedirect = (

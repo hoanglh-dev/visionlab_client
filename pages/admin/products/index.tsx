@@ -149,8 +149,8 @@ const ProductsManagement: React.FC = () => {
       }, 3000);
     } catch (err) {
       console.error('Error saving product:', err);
-      if (err.response?.data?.message) {
-        setApiError(err.response.data.message);
+      if ((err as any).response?.data?.message) {
+        setApiError((err as any).response.data.message);
       } else {
         setApiError('Failed to save product. Please try again.');
       }

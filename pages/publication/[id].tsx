@@ -8,6 +8,7 @@ import { getPublicationById } from '@/pages/api/publication'
 import { format } from 'date-fns'
 import { FiCalendar, FiBookOpen, FiExternalLink } from 'react-icons/fi'
 import Image from 'next/image'
+import { API_BASE } from '@/lib/apiBase';
 
 interface FacultyDetailsDto {
   title: string;
@@ -210,7 +211,6 @@ export default function PublicationDetailPage({ initialPublication }: { initialP
   )
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.visionlab.ai.vn/api";
 const GUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const getServerSideProps: GetServerSideProps = async ({ params, res }) => {

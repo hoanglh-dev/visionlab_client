@@ -9,6 +9,7 @@ import { FiArrowLeft, FiExternalLink, FiCalendar, FiYoutube, FiFile } from 'reac
 import { Button } from '@/components/ui/button';
 import { getProductById } from '@/pages/api/products';
 import { Product } from '@/pages/api/products';
+import { API_BASE } from '@/lib/apiBase';
 
 // Helper function to check if URL is YouTube
 const isYoutubeUrl = (url: string) => {
@@ -263,7 +264,6 @@ export default function ProductDetailPage({ initialProduct }: { initialProduct: 
   );
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.visionlab.ai.vn/api";
 const GUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const getServerSideProps: GetServerSideProps = async ({ params, res }) => {

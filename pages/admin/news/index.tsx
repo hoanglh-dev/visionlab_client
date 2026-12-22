@@ -163,7 +163,7 @@ const NewsManagement: React.FC = () => {
       errors.content = 'Content is required';
     }
     
-    if (!formData.category.trim()) {
+    if (!(formData.category ?? '').trim()) {
       errors.category = 'Category is required';
     }
     
@@ -731,7 +731,7 @@ const NewsManagement: React.FC = () => {
                               <FiX className="h-3 w-3" />
                             </Button>
                             <div className="absolute bottom-0 left-0 right-0 p-1 bg-background/80 backdrop-blur-sm text-xs truncate">
-                              {selectedImage?.name} ({Math.round(selectedImage?.size / 1024)} KB)
+                              {selectedImage?.name} ({Math.round((selectedImage?.size ?? 0) / 1024)} KB)
                             </div>
                           </div>
                         ) : (

@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Head from "next/head";
 import { useEffect, useState } from "react";
-import { getNews } from "@/pages/api/news";
+import { getNews, type NewsDto } from "@/pages/api/news";
 import { getRecentPublications } from "@/pages/api/publication";
 import { getAllMembers } from "@/pages/api/member";
 import Image from "next/image";
@@ -80,7 +80,7 @@ interface Member {
 }
 
 export default function HomePage() {
-  const [latestNews, setLatestNews] = useState([]);
+  const [latestNews, setLatestNews] = useState<NewsDto[]>([]);
   const [publications, setPublications] = useState<Publication[]>([]);
   const [members, setMembers] = useState<Member[]>([]);
   const [stats, setStats] = useState({

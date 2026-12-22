@@ -162,8 +162,9 @@ const MembersManagement: React.FC = () => {
             }
           }
         } catch (error) {
-          if (error.response?.data?.message) {
-            setApiError(error.response.data.message);
+          const message = (error as any)?.response?.data?.message;
+          if (message) {
+            setApiError(message);
           } else {
             setApiError('Failed to update member. Please try again.');
           }
@@ -204,8 +205,9 @@ const MembersManagement: React.FC = () => {
             setSuccessMessage(`Member ${data.fullName} has been created successfully`);
           }
         } catch (error) {
-          if (error.response?.data?.message) {
-            setApiError(error.response.data.message);
+          const message = (error as any)?.response?.data?.message;
+          if (message) {
+            setApiError(message);
           } else {
             setApiError('Failed to create member. Please try again.');
           }
@@ -225,8 +227,9 @@ const MembersManagement: React.FC = () => {
       }, 3000);
     } catch (err) {
       console.error('Error saving member:', err);
-      if (err.response?.data?.message) {
-        setApiError(err.response.data.message);
+      const message = (err as any)?.response?.data?.message;
+      if (message) {
+        setApiError(message);
       } else {
         setApiError('Failed to save member. Please try again.');
       }
@@ -340,15 +343,15 @@ const MembersManagement: React.FC = () => {
                         {member.profileImageUrl || member.imageUrl ? (
                           <div className="h-24 w-24 relative rounded-full overflow-hidden bg-primary/10 flex-shrink-0">
                             <Image
-                              src={member.profileImageUrl || member.imageUrl}
-                              alt={member.fullName}
+                              src={(member.profileImageUrl || member.imageUrl)!}
+                              alt={member.fullName ?? 'Member'}
                               width={96}
                               height={96}
                               className="object-cover w-full h-full"
                               unoptimized={true}
                               onError={(e) => {
                                 const target = e.target as HTMLImageElement;
-                                target.src = `https://placehold.co/300x225?text=${encodeURIComponent(member.fullName.trim())}`;
+                                target.src = `https://placehold.co/300x225?text=${encodeURIComponent((member.fullName ?? '').trim())}`;
                               }}
                             />
                           </div>

@@ -16,7 +16,7 @@ export interface PublicationDto {
   abstract: string;
   paperUrl: string;
   codeUrl: string;
-  newsId: string;
+  newsId: string | null;
   authorDetails: {
     memberId: string;
     authorOrder: number;
@@ -39,7 +39,7 @@ export interface PublicationCreateDto {
   abstract: string;
   paperUrl: string;
   codeUrl: string;
-  newsId: string;
+  newsId: string | null;
   authorDetails: {
     memberId: string;
     authorOrder: number;

@@ -1,7 +1,8 @@
 import axios from "axios";
+import { API_BASE } from '@/lib/apiBase';
 
 const instance = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "https://api.visionlab.ai.vn/api",
+  baseURL: API_BASE,
   withCredentials: true,
 });
 interface ErrorResponse {

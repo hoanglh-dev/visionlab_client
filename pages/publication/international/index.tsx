@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import type { GetServerSideProps } from 'next';
 import { groupPublicationsByYearAndType } from '@/lib/publications';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://api.visionlab.ai.vn/api';
 import { getPublicationsByTypeName } from '@/pages/api/publication';
 import { Input } from '@/components/ui/input';
 import { useDebounce } from '@/hooks/useDebounce';
@@ -13,6 +12,7 @@ import { Badge } from '../../../components/ui/badge';
 import { Skeleton } from '../../../components/ui/skeleton';
 import { format } from 'date-fns';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { API_BASE } from '@/lib/apiBase';
 
 interface Publication {
   id: string;
@@ -75,7 +75,7 @@ export default function InternationalPublicationsPage({ initialPublications, ini
         const response = await getPublicationsByTypeName(selectedType, '', undefined);
         if (response.isSuccess) {
           const years = new Set<number>();
-          response.data.forEach(yearGroup => {
+          response.data.forEach((yearGroup: any) => {
             years.add(parseInt(yearGroup.key));
           });
           setAllAvailableYears(Array.from(years).sort((a, b) => b - a));

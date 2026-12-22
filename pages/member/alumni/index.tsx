@@ -5,7 +5,6 @@ import { getAllMembers } from '@/pages/api/member';
 import { useEffect, useRef, useState } from 'react';
 import type { GetServerSideProps } from 'next';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://api.visionlab.ai.vn/api';
 import { Input } from '@/components/ui/input';
 import { useDebounce } from '@/hooks/useDebounce';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -14,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { FiMail, FiBook, FiSearch, FiBriefcase, FiCalendar } from 'react-icons/fi';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
+import { API_BASE } from '@/lib/apiBase';
 
 interface Member {
   id: string;

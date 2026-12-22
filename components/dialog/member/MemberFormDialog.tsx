@@ -164,7 +164,7 @@ const MemberFormDialog: React.FC<MemberFormDialogProps> = ({
         
         // Set preview image if available
         if (member.profileImageUrl || member.imageUrl) {
-          setPreviewUrl(member.profileImageUrl || member.imageUrl);
+          setPreviewUrl(member.profileImageUrl || member.imageUrl || null);
         } else {
           setPreviewUrl(null);
         }
@@ -320,7 +320,7 @@ const MemberFormDialog: React.FC<MemberFormDialogProps> = ({
     if (member?.profileImageUrl || member?.imageUrl) {
       try {
         // Get the image URL
-        const imageUrl = member.profileImageUrl || member.imageUrl;
+        const imageUrl = (member.profileImageUrl || member.imageUrl)!;
         // Encode the entire URL for the DELETE request
         const encodedUrl = encodeURIComponent(imageUrl);
         await deleteMemberImage(encodedUrl);

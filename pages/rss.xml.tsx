@@ -1,7 +1,7 @@
 import type { GetServerSideProps } from "next";
+import { API_BASE as API } from '@/lib/apiBase';
 
 const SITE = "https://visionlab.ai.vn";
-const API = process.env.NEXT_PUBLIC_API_URL || "https://api.visionlab.ai.vn/api";
 
 type NewsItem = {
   id?: string;

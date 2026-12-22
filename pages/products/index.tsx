@@ -9,8 +9,8 @@ import Seo, { SITE_URL } from '@/components/Seo';
 import { getEmbedInfo } from '@/lib/media';
 import VideoPreview from '@/components/products/VideoPreview';
 import Link from 'next/link';
+import { API_BASE } from '@/lib/apiBase';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://api.visionlab.ai.vn/api';
 
 const sortNewestFirst = (items: Product[]) =>
   [...items].sort((a, b) => {

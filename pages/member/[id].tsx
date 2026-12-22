@@ -9,6 +9,7 @@ import Image from 'next/image'
 import { format } from 'date-fns'
 import { FiCalendar, FiMail, FiBookOpen, FiExternalLink } from 'react-icons/fi'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { API_BASE } from '@/lib/apiBase';
 
 interface MemberDetailDto {
   id: string
@@ -377,7 +378,6 @@ function MemberDetailPage({ initialMember }: { initialMember: MemberDetailDto | 
 
 export default MemberDetailPage
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.visionlab.ai.vn/api";
 const GUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const getServerSideProps: GetServerSideProps = async ({ params, res }) => {
