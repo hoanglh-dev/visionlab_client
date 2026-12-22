@@ -45,7 +45,7 @@ export const register = async (userData: RegisterRequest): Promise<ApiResponse<L
 
 // Check if user is admin
 export const isAdmin = (user: any) => {
-  return user?.role === "Admin" || Boolean(user?.id); // Consider all logged in users as admins for testing
+  return user?.role === "Admin";
 };
 
 // Logout (client-side only)

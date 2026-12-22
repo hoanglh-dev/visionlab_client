@@ -13,17 +13,17 @@ const AdminLogin: React.FC = () => {
   const [isLoggingIn, setIsLoggingIn] = useState<boolean>(false);
   const [redirecting, setRedirecting] = useState<boolean>(false);
   
-  const { login, user, isAdmin, loading } = useAuth();
+  const { login, user, loading } = useAuth();
   const router = useRouter();
   
   useEffect(() => {
     // If already logged in as admin, redirect to dashboard
     // Only redirect if not already redirecting to prevent infinite loops
-    if (!loading && user && isAdmin && !redirecting && router.isReady) {
+    if (!loading && user && !redirecting && router.isReady) {
       setRedirecting(true);
       router.replace('/admin/dashboard');
     }
-  }, [user, isAdmin, router, loading, redirecting, router.isReady]);
+  }, [user, router, loading, redirecting, router.isReady]);
   
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;

@@ -11,7 +11,7 @@ interface AdminLayoutProps {
 }
 
 const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
-  const { user, loading, isAdmin, logout } = useAuth();
+  const { user, loading, logout } = useAuth();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -19,10 +19,10 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   useEffect(() => {
     // Only redirect if the router is ready and we're not already on the login page
     // This prevents redirect loops
-    if (!loading && (!user || !isAdmin) && router.isReady && router.pathname !== '/admin/login') {
+    if (!loading && !user && router.isReady && router.pathname !== '/admin/login') {
       router.push('/admin/login');
     }
-  }, [user, loading, isAdmin, router, router.isReady, router.pathname]);
+  }, [user, loading, router, router.isReady, router.pathname]);
 
   const toggleSidebar = () => {
     setSidebarOpen(!sidebarOpen);
@@ -36,7 +36,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
     );
   }
 
-  if (!user || !isAdmin) {
+  if (!user) {
     return null; // Redirect is handled by the useEffect
   }
 

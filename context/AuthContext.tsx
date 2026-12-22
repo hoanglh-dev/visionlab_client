@@ -66,7 +66,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           id: account.id,
           email: account.email,
           name: account.name,
-          role: account.role || 'Admin' // Default to Admin for testing
+          role: account.role
         };
         
         // Save token in cookie
@@ -102,8 +102,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     router.push('/admin/login');
   }, [router]);
 
-  // Check if user is admin or if this is being used in development
-  const isAdmin = Boolean(user?.role === 'Admin' || user?.id); // Consider all logged in users as admins for testing
+  // The /admin area is for any authenticated editor; account management is admin-only.
+  const isAdmin = user?.role === 'Admin';
 
   const contextValue: AuthContextType = {
     user,
